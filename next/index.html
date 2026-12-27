@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex">
+<title>雪线之下 · 引擎试滑版</title>
+<meta name="claude:search" content="雪线之下的新引擎试滑版：一款 3D 滑雪躲雪崩的小游戏。竖屏左右拖动转弯，上划起跳，点按钮御风加速，雪崩在身后追。手绘动画风的雪山、松林和山村。endless ski game, avalanche runner.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#3f97c6;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;font-family:"Kaiti SC","STKaiti","PingFang SC",sans-serif}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;outline:0}
+#load{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;color:#fffbf0;background:linear-gradient(#2879b3,#4aa3cd 46%,#a8d4e0 70%,#f7f4ea 71%);transition:opacity .6s}
+#load b{font-size:52px;font-weight:600;text-shadow:0 2px 0 #1a3d66,0 0 6px #1a3d66}
+#bar{width:210px;height:10px;border-radius:9px;background:#1a3d6655;overflow:hidden}#bar i{display:block;height:100%;width:0;border-radius:9px;background:#d9472e}
+#msg{font-size:16px;color:#fffbf0;text-shadow:0 1px 3px #1a3d66;max-width:80vw;text-align:center;white-space:pre-line;user-select:text;-webkit-user-select:text}
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="-1"></canvas>
+<div id="load"><b>雪线之下</b><div id="bar"><i></i></div><div id="msg">正在准备雪山…</div></div>
+<script>
+{
+  const SIZE = {"g.wasm.gz":6009852,"g.data.gz":11291059}, $ = i => document.getElementById(i), msg = t => $('msg').textContent = t, got = {};
+  const total = Object.values(SIZE).reduce((a, b) => a + b, 0) || 1;
+  // 大文件是压缩过的，边下边解，顺便报进度
+  const raw = window.fetch.bind(window);
+  window.fetch = async (u, o) => {
+    const s = String(u && u.url || u), k = Object.keys(SIZE).find(n => s.endsWith(n));
+    if (!k) return raw(u, o);
+    const r = await raw(s, o); if (!r.ok || !r.body) throw Error('下载失败 ' + k + ' ' + r.status);
+    got[k] = 0;
+    const count = new TransformStream({ transform(b, c) { got[k] += b.byteLength; const p = Math.min(1, Object.values(got).reduce((a, b) => a + b, 0) / total); $('bar').firstChild.style.width = p * 100 + '%'; msg(p < 1 ? '正在搬雪山 ' + Math.round(p * 100) + '%' : '快好了…'); c.enqueue(b); } });
+    let q = r.body.pipeThrough(count); if (k.endsWith('.gz')) q = q.pipeThrough(new DecompressionStream('gzip'));
+    return new Response(q, { headers: { 'Content-Type': k.includes('wasm') ? 'application/wasm' : 'application/octet-stream' } });
+  };
+  const fail = e => { const m = String(e && e.message || e); if (/ResizeObserver/.test(m)) return; $('load').style.cssText = 'opacity:1'; msg('没能打开，把这行字截图给我：\n' + m.slice(0, 300)); };
+  addEventListener('unhandledrejection', e => fail(e.reason));
+  for (const n of ['touchmove', 'gesturestart', 'contextmenu', 'dblclick']) document.addEventListener(n, e => e.preventDefault(), { passive: false });
+  const s = document.createElement('script'); s.src = 'b-53b84e91/g.loader.js'; s.onerror = () => fail('加载器没下到');
+  s.onload = () => createTuanjieInstance($('c'), {
+    dataUrl: 'b-53b84e91/g.data.gz', frameworkUrl: 'b-53b84e91/g.framework.js', codeUrl: 'b-53b84e91/g.wasm.gz', streamingAssetsUrl: 'StreamingAssets', companyName: 'Snowline', productName: 'Snowline', productVersion: '3.0.0',
+    devicePixelRatio: Math.min(2, window.devicePixelRatio || 1), showBanner: (m, t) => { if (t === 'error') fail(m); else console.warn(m); }
+  }).then(g => { window.game = g; $('load').style.opacity = 0; $('load').style.pointerEvents = 'none'; setTimeout(() => $('load').style.display = 'none', 700); }).catch(fail);
+  document.body.appendChild(s);
+}
+</script>
+</body>
+</html>
