@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<head>
-<meta charset="utf-8"><meta name="robots" content="noindex">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
 <title>雪线之下 · 引擎试滑版</title>
 <meta name="claude:search" content="雪线之下的新引擎试滑版：一款 3D 滑雪躲雪崩的小游戏。竖屏左右拖动转弯，往上滑起跳，点按钮御风加速，雪崩在身后追。手绘动画风的雪山、松林和山村。endless ski game, avalanche runner.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
@@ -19,7 +19,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#3f97c6;touch-action:n
 <div id="load"><b>雪线之下</b><div id="bar"><i></i></div><div id="msg">正在准备雪山…</div></div>
 <script>
 {
-  const SIZE = {"g.wasm.gz":6010683,"g.data.gz":11291446}, $ = i => document.getElementById(i), msg = t => $('msg').textContent = t, got = {};
+  const SIZE = {"g.wasm.gz":6098870,"g.data.gz":11967182}, $ = i => document.getElementById(i), msg = t => $('msg').textContent = t, got = {};
   const total = Object.values(SIZE).reduce((a, b) => a + b, 0) || 1;
   // 大文件是压缩过的，边下边解，顺便报进度
   const raw = window.fetch.bind(window);
@@ -35,9 +35,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:#3f97c6;touch-action:n
   const fail = e => { const m = String(e && e.message || e); if (/ResizeObserver/.test(m)) return; $('load').style.cssText = 'opacity:1'; msg('没能打开，把这行字截图给我：\n' + m.slice(0, 300)); };
   addEventListener('unhandledrejection', e => fail(e.reason));
   for (const n of ['touchmove', 'gesturestart', 'contextmenu', 'dblclick']) document.addEventListener(n, e => e.preventDefault(), { passive: false });
-  const s = document.createElement('script'); s.src = 'b-12c4f324/g.loader.js'; s.onerror = () => fail('加载器没下到');
+  const s = document.createElement('script'); s.src = 'b-5efa4f25/g.loader.js'; s.onerror = () => fail('加载器没下到');
   s.onload = () => createTuanjieInstance($('c'), {
-    dataUrl: 'b-12c4f324/g.data.gz', frameworkUrl: 'b-12c4f324/g.framework.js', codeUrl: 'b-12c4f324/g.wasm.gz', streamingAssetsUrl: 'StreamingAssets', companyName: 'Snowline', productName: 'Snowline', productVersion: '3.0.0',
+    dataUrl: 'b-5efa4f25/g.data.gz', frameworkUrl: 'b-5efa4f25/g.framework.js', codeUrl: 'b-5efa4f25/g.wasm.gz', streamingAssetsUrl: 'StreamingAssets', companyName: 'Snowline', productName: 'Snowline', productVersion: '3.0.0',
     devicePixelRatio: Math.min(2, window.devicePixelRatio || 1), showBanner: (m, t) => { if (t === 'error') fail(m); else console.warn(m); }
   }).then(g => { window.game = g; $('load').style.opacity = 0; $('load').style.pointerEvents = 'none'; setTimeout(() => $('load').style.display = 'none', 700); }).catch(fail);
   document.body.appendChild(s);
