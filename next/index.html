@@ -19,7 +19,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#3f97c6;touch-action:n
 <div id="load"><b>雪线之下</b><div id="bar"><i></i></div><div id="msg">正在准备雪山…</div></div>
 <script>
 {
-  const SIZE = {"g.wasm.gz":6009852,"g.data.gz":11291059}, $ = i => document.getElementById(i), msg = t => $('msg').textContent = t, got = {};
+  const SIZE = {"g.wasm.gz":6010008,"g.data.gz":11291061}, $ = i => document.getElementById(i), msg = t => $('msg').textContent = t, got = {};
   const total = Object.values(SIZE).reduce((a, b) => a + b, 0) || 1;
   // 大文件是压缩过的，边下边解，顺便报进度
   const raw = window.fetch.bind(window);
@@ -35,9 +35,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:#3f97c6;touch-action:n
   const fail = e => { const m = String(e && e.message || e); if (/ResizeObserver/.test(m)) return; $('load').style.cssText = 'opacity:1'; msg('没能打开，把这行字截图给我：\n' + m.slice(0, 300)); };
   addEventListener('unhandledrejection', e => fail(e.reason));
   for (const n of ['touchmove', 'gesturestart', 'contextmenu', 'dblclick']) document.addEventListener(n, e => e.preventDefault(), { passive: false });
-  const s = document.createElement('script'); s.src = 'b-53b84e91/g.loader.js'; s.onerror = () => fail('加载器没下到');
+  const s = document.createElement('script'); s.src = 'b-fd57e9a4/g.loader.js'; s.onerror = () => fail('加载器没下到');
   s.onload = () => createTuanjieInstance($('c'), {
-    dataUrl: 'b-53b84e91/g.data.gz', frameworkUrl: 'b-53b84e91/g.framework.js', codeUrl: 'b-53b84e91/g.wasm.gz', streamingAssetsUrl: 'StreamingAssets', companyName: 'Snowline', productName: 'Snowline', productVersion: '3.0.0',
+    dataUrl: 'b-fd57e9a4/g.data.gz', frameworkUrl: 'b-fd57e9a4/g.framework.js', codeUrl: 'b-fd57e9a4/g.wasm.gz', streamingAssetsUrl: 'StreamingAssets', companyName: 'Snowline', productName: 'Snowline', productVersion: '3.0.0',
     devicePixelRatio: Math.min(2, window.devicePixelRatio || 1), showBanner: (m, t) => { if (t === 'error') fail(m); else console.warn(m); }
   }).then(g => { window.game = g; $('load').style.opacity = 0; $('load').style.pointerEvents = 'none'; setTimeout(() => $('load').style.display = 'none', 700); }).catch(fail);
   document.body.appendChild(s);
