@@ -16,49 +16,84 @@ html,body{margin:0;height:100%;overflow:hidden;background:#3f97c6;touch-action:n
 #sheet>div{box-sizing:border-box;width:100%;max-width:420px;padding:22px 24px calc(22px + env(safe-area-inset-bottom));border-radius:26px 26px 0 0;background:#f8f3e7;color:#1a3d66;text-align:center}
 #sheet h2{margin:0 0 8px;font-size:23px;font-weight:500}#sheet p{margin:0 0 12px;font-size:16px;line-height:1.5;text-align:left}
 #sheet textarea{box-sizing:border-box;width:100%;height:112px;padding:10px 12px;border:2px solid #1a3d6644;border-radius:14px;background:#fffef9;color:#1a3d66;font:16px/1.4 "PingFang SC",sans-serif;resize:none;touch-action:auto;user-select:text;-webkit-user-select:text}
-#sheet button{width:100%;height:52px;margin-top:10px;border:0;border-radius:26px;background:#d9472e;color:#fffbf0;font:20px "Kaiti SC","STKaiti","PingFang SC",sans-serif}#sheet button+button{background:#fffef9;color:#1a3d66;box-shadow:inset 0 0 0 2px #1a3d6644}
+#sheet img{display:none;width:auto;max-width:100%;max-height:54vh;margin:0 auto 12px;border-radius:8px;box-shadow:0 4px 18px #1a3d6640;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}#sheet.pic img{display:block}#sheet.pic textarea{display:none}#sheet.name textarea{height:50px;font-size:20px}#sheet button{width:100%;height:52px;margin-top:10px;border:0;border-radius:26px;background:#d9472e;color:#fffbf0;font:20px "Kaiti SC","STKaiti","PingFang SC",sans-serif}#sheet button+button{background:#fffef9;color:#1a3d66;box-shadow:inset 0 0 0 2px #1a3d6644}
 </style>
 </head>
 <body>
 <canvas id="c" tabindex="-1"></canvas>
 <div id="load"><b>雪线之下</b><div id="bar"><i></i></div><div id="msg">正在准备雪山…</div></div>
-<div id="sheet"><div><h2></h2><p></p><textarea autocomplete="off" autocapitalize="off" spellcheck="false"></textarea><button></button><button></button></div></div>
+<div id="sheet"><div><h2></h2><img alt=""><p></p><textarea autocomplete="off" autocapitalize="off" spellcheck="false"></textarea><button></button><button></button></div></div>
 <script>
 // 复制、粘贴存档码：浏览器只许在手指点按的当下动剪贴板，引擎里的按钮赶不上，就用网页自己的按钮
 {
-  const S = document.getElementById('sheet'), [h, p, t, a, b] = S.firstChild.children;
+  const S = document.getElementById('sheet'), [h, im, p, t, a, b] = S.firstChild.children;
   // 引擎会截走键盘，打字和粘贴时别让它收到
   for (const n of ['keydown', 'keyup', 'keypress', 'paste', 'touchmove', 'contextmenu']) S.addEventListener(n, e => e.stopPropagation());
-  const open = (title, text, val, ok, no, fn) => { h.textContent = title; p.textContent = text; t.value = val; t.readOnly = !!val; a.textContent = ok; b.textContent = no; S.classList.add('on'); const t0 = performance.now(), end = v => { if (performance.now() - t0 < 350) return; if (fn(v) === false) return; t.blur(); S.classList.remove('on'); a.onclick = b.onclick = null; const c = document.getElementById('c'); if (c) c.focus({ preventScroll: true }); }; a.onclick = () => end(1); b.onclick = () => end(0); };
+  const open = (title, text, val, ok, no, fn, cls = '') => { S.className = cls; h.textContent = title; p.textContent = text; t.value = val; t.readOnly = !!val && cls !== 'name'; a.textContent = ok; b.textContent = no; S.classList.add('on'); const t0 = performance.now(), end = v => { if (performance.now() - t0 < 350) return; if (fn(v) === false) return; t.blur(); S.classList.remove('on'); a.onclick = b.onclick = null; const c = document.getElementById('c'); if (c) c.focus({ preventScroll: true }); }; a.onclick = () => end(1); b.onclick = () => end(0); };
   const old = v => { try { t.value = v; t.focus(); t.select(); t.setSelectionRange(0, v.length); return document.execCommand('copy'); } catch { return false; } };
+  let vEnd = 0, vPr = 0, sw = null;
   window.snow = {
     copy(v, done) {
       const hand = () => open('复制存档码', '点一下「复制」。要是没反应，就长按下面的文字，全选再复制。', v, '复制', '好了', ok => { if (!ok) { done('cancel'); return; } const go = r => { if (r) { S.classList.remove('on'); done('copied'); } else a.textContent = '没复制上，请长按文字'; }; if (navigator.clipboard?.writeText) navigator.clipboard.writeText(v).then(() => go(true), () => go(old(v))); else go(old(v)); return false; });
       if (navigator.clipboard?.writeText && !/iP(hone|ad|od)|Macintosh.*Mobile/.test(navigator.userAgent)) navigator.clipboard.writeText(v).then(() => done('copied'), hand); else hand();
     },
-    ask(done) { open('找回进度', '把存下的整段话粘贴到这里：长按空白处，选「粘贴」。', '', '找回进度', '算了', ok => done(ok ? 'text:' + t.value : 'cancel')); }
+    ask(kind, val, done) {
+      const fin = ok => done(ok ? 'text:' + t.value : 'cancel');
+      if (kind === 'name') open('小屋主人的名字', '最多八个字，朋友来串门时看得到。', val, '就叫这个', '算了', fin, 'name');
+      else if (kind === 'visit') open('去朋友家', '把朋友发来的整段话粘贴到这里：长按空白处，选「粘贴」。', '', '敲门', '算了', fin);
+      else open('找回进度', '把存下的整段话粘贴到这里：长按空白处，选「粘贴」。', '', '找回进度', '算了', fin);
+      if (kind === 'name') { t.readOnly = false; t.focus(); }
+    },
+    // 图片：先显示出来，长按能存；手机上还可以直接调出分享
+    pic(bytes, name, note, again, done) {
+      const f = new File([bytes], name, { type: 'image/jpeg' }), url = URL.createObjectURL(f), share = navigator.canShare?.({ files: [f] }) && matchMedia('(pointer:coarse)').matches; im.src = url;
+      open(name.includes('存档卡') ? '存档卡' : '小屋的照片', note, '', '存到相册', again ? '再拍一张' : '好了', ok => {
+        if (!ok) { done('pic:close'); setTimeout(() => URL.revokeObjectURL(url), 1000); return; }
+        const say = (m, r) => { p.textContent = m; b.textContent = again ? '再拍一张' : '好了'; done(r); };
+        if (share) navigator.share({ files: [f] }).then(() => say('好了。去相册看看图片在不在。', 'pic:saved'), e => { if (e && e.name === 'AbortError') say('还没有存，图片还在这里。长按图片也能存。', 'pic:no'); else say('这里不能直接存，长按图片存到相册。', 'pic:saved'); });
+        else if (/iP(hone|ad|od)|MicroMessenger/.test(navigator.userAgent)) say('长按图片，选「存储到照片」或「保存图片」。', 'pic:saved');
+        else { const l = document.createElement('a'); l.href = url; l.download = name; l.click(); say('存好了，在下载的文件里。', 'pic:saved'); }
+        return false;
+      }, 'pic');
+    },
+    // 震动。安卓按节奏震，重的压过轻的；旧一点的苹果系统靠拨动开关“嗒”一下
+    can() { try { if (typeof navigator.vibrate === 'function' && matchMedia('(pointer:coarse)').matches) return 2; if (!navigator.vibrate && 'switch' in document.createElement('input') && 'ontouchend' in document) return 1; } catch { /* 当作没有 */ } return 0; },
+    vib(l, pr) {
+      l = l.map((v, i) => i % 2 ? v : Math.max(14, Math.round(v))); const now = performance.now(); if (now < vEnd && pr < vPr) return; vEnd = now + l.reduce((a, b) => a + b, 0) + (pr ? 20 : 0); vPr = pr; (window.snowVib ||= []).push([l, pr]);
+      if (navigator.vibrate) { try { navigator.vibrate(l); } catch { /* 不支持就算了 */ } } else if (pr > 0) { if (!sw) { const k = document.createElement('label'); sw = document.createElement('input'); sw.type = 'checkbox'; sw.setAttribute('switch', ''); k.append(sw); k.style.cssText = 'position:fixed;left:-99px;top:0;opacity:0;pointer-events:none'; document.body.append(k); } for (let i = 0; i < pr; i++) setTimeout(() => sw.click(), i * 55); }
+    }
   };
 }
+// 切到后台，声音也停住；回来再接着放
+{ const L = [], A = window.AudioContext || window.webkitAudioContext; if (A) { const N = class extends A { constructor(...a) { super(...a); L.push(this); } }; window.AudioContext = N; window.webkitAudioContext = N; } document.addEventListener('visibilitychange', () => { for (const c of L) (document.hidden ? c.suspend() : c.resume()).catch(() => {}); }); }
 {
-  const SIZE = {"g.wasm.gz":6192175,"g.data.gz":12233687}, $ = i => document.getElementById(i), msg = t => $('msg').textContent = t, got = {};
+  const SIZE = {"g.wasm.gz":6342690,"g.data.gz":17747597}, $ = i => document.getElementById(i), msg = t => $('msg').textContent = t, got = {};
   const total = Object.values(SIZE).reduce((a, b) => a + b, 0) || 1;
   // 大文件是压缩过的，边下边解，顺便报进度
   const raw = window.fetch.bind(window);
   window.fetch = async (u, o) => {
     const s = String(u && u.url || u), k = Object.keys(SIZE).find(n => s.endsWith(n));
     if (!k) return raw(u, o);
-    const r = await raw(s, o); if (!r.ok || !r.body) throw Error('下载失败 ' + k + ' ' + r.status);
-    got[k] = 0;
-    const count = new TransformStream({ transform(b, c) { got[k] += b.byteLength; const p = Math.min(1, Object.values(got).reduce((a, b) => a + b, 0) / total); $('bar').firstChild.style.width = p * 100 + '%'; msg(p < 1 ? '正在搬雪山 ' + Math.round(p * 100) + '%' : '快好了…'); c.enqueue(b); } });
-    let q = r.body.pipeThrough(count); if (k.endsWith('.gz')) q = q.pipeThrough(new DecompressionStream('gzip'));
+    // 卡住 12 秒没有新数据就断开重来；服务器支持的话，从断掉的地方接着下
+    const parts = []; got[k] = 0; let have = 0, tag = '';
+    for (let tries = 0; ; tries++) {
+      const ab = new AbortController(); let clock; const kick = () => { clearTimeout(clock); clock = setTimeout(() => ab.abort(), 12000); };
+      try {
+        kick(); const r = await raw(s, { ...o, signal: ab.signal, cache: tries ? 'no-cache' : 'default', headers: have ? { Range: `bytes=${have}-`, ...(tag ? { 'If-Range': tag } : {}) } : {} }); if (!r.ok || !r.body) throw Error('下载失败 ' + k + ' ' + r.status);
+        if (have && r.status !== 206) { parts.length = 0; have = 0; } tag ||= r.headers.get('etag') || ''; const rd = r.body.getReader(), want = +(r.headers.get('content-length') || 0), enc = r.headers.get('content-encoding'), h0 = have;
+        for (;;) { kick(); const { done, value } = await rd.read(); if (done) break; parts.push(value); have += value.byteLength; got[k] = have; const p = Math.min(1, Object.values(got).reduce((a, b) => a + b, 0) / total); $('bar').firstChild.style.width = p * 100 + '%'; msg(p < 1 ? '正在搬雪山 ' + Math.round(p * 100) + '%' : '快好了…'); }
+        clearTimeout(clock); if (want && !enc && have - h0 < want) throw Error('下载断了 ' + k); break;
+      } catch (e) { clearTimeout(clock); if (tries >= 7) throw Error('网络不太好，下载断了。刷新一下再试。'); if (tries) msg('网络卡住了，正在接着下…'); await new Promise(f => setTimeout(f, Math.min(4000, 400 * 2 ** tries))); }
+    }
+    let q = new Blob(parts).stream(); if (k.endsWith('.gz')) q = q.pipeThrough(new DecompressionStream('gzip'));
     return new Response(q, { headers: { 'Content-Type': k.includes('wasm') ? 'application/wasm' : 'application/octet-stream' } });
   };
   const fail = e => { const m = String(e && e.message || e); if (/ResizeObserver/.test(m)) return; $('load').style.cssText = 'opacity:1'; msg('没能打开，把这行字截图给我：\n' + m.slice(0, 300)); };
   addEventListener('unhandledrejection', e => fail(e.reason));
-  for (const n of ['touchmove', 'gesturestart', 'contextmenu', 'dblclick']) document.addEventListener(n, e => e.preventDefault(), { passive: false });
-  const s = document.createElement('script'); s.src = 'b-8540d902/g.loader.js'; s.onerror = () => fail('加载器没下到');
+  for (const n of ['touchmove', 'gesturestart', 'contextmenu', 'dblclick']) document.addEventListener(n, e => { if (n === 'contextmenu' && e.target.tagName === 'IMG') return; /* 长按照片要能存 */ e.preventDefault(); }, { passive: false });
+  const s = document.createElement('script'); s.src = 'b-a2f37dc7/g.loader.js'; s.onerror = () => fail('加载器没下到');
   s.onload = () => createTuanjieInstance($('c'), {
-    dataUrl: 'b-8540d902/g.data.gz', frameworkUrl: 'b-8540d902/g.framework.js', codeUrl: 'b-8540d902/g.wasm.gz', streamingAssetsUrl: 'StreamingAssets', companyName: 'Snowline', productName: 'Snowline', productVersion: '3.0.0',
+    dataUrl: 'b-a2f37dc7/g.data.gz', frameworkUrl: 'b-a2f37dc7/g.framework.js', codeUrl: 'b-a2f37dc7/g.wasm.gz', streamingAssetsUrl: 'StreamingAssets', companyName: 'Snowline', productName: 'Snowline', productVersion: '3.0.0',
     devicePixelRatio: Math.min(2, window.devicePixelRatio || 1), showBanner: (m, t) => { if (t === 'error') fail(m); else console.warn(m); }
   }).then(g => { window.game = g; $('load').style.opacity = 0; $('load').style.pointerEvents = 'none'; setTimeout(() => $('load').style.display = 'none', 700); }).catch(fail);
   document.body.appendChild(s);
