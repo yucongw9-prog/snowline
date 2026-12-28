@@ -67,7 +67,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#3f97c6;touch-action:n
 // 切到后台，声音也停住；回来再接着放
 { const L = [], A = window.AudioContext || window.webkitAudioContext; if (A) { const N = class extends A { constructor(...a) { super(...a); L.push(this); } }; window.AudioContext = N; window.webkitAudioContext = N; } document.addEventListener('visibilitychange', () => { for (const c of L) (document.hidden ? c.suspend() : c.resume()).catch(() => {}); }); }
 {
-  const SIZE = {"g.wasm.gz":5269124,"g.data.gz":8626535}, $ = i => document.getElementById(i), msg = t => $('msg').textContent = t, got = {};
+  const SIZE = {"g.wasm.gz":5276017,"g.data.gz":8627747}, $ = i => document.getElementById(i), msg = t => $('msg').textContent = t, got = {};
   const total = Object.values(SIZE).reduce((a, b) => a + b, 0) || 1;
   // 大文件是压缩过的，边下边解，顺便报进度
   const raw = window.fetch.bind(window);
@@ -91,9 +91,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:#3f97c6;touch-action:n
   const fail = e => { const m = String(e && e.message || e); if (/ResizeObserver/.test(m)) return; $('load').style.cssText = 'opacity:1'; msg('没能打开，把这行字截图给我：\n' + m.slice(0, 300)); };
   addEventListener('unhandledrejection', e => fail(e.reason));
   for (const n of ['touchmove', 'gesturestart', 'contextmenu', 'dblclick']) document.addEventListener(n, e => { if (n === 'contextmenu' && e.target.tagName === 'IMG') return; /* 长按照片要能存 */ e.preventDefault(); }, { passive: false });
-  const s = document.createElement('script'); s.src = 'b-86c3837b/g.loader.js'; s.onerror = () => fail('加载器没下到');
+  const s = document.createElement('script'); s.src = 'b-de8c44ec/g.loader.js'; s.onerror = () => fail('加载器没下到');
   s.onload = () => createTuanjieInstance($('c'), {
-    dataUrl: 'b-86c3837b/g.data.gz', frameworkUrl: 'b-86c3837b/g.framework.js', codeUrl: 'b-86c3837b/g.wasm.gz', streamingAssetsUrl: 'b-86c3837b/later', companyName: 'Snowline', productName: 'Snowline', productVersion: '3.0.0',
+    dataUrl: 'b-de8c44ec/g.data.gz', frameworkUrl: 'b-de8c44ec/g.framework.js', codeUrl: 'b-de8c44ec/g.wasm.gz', streamingAssetsUrl: 'b-de8c44ec/later', companyName: 'Snowline', productName: 'Snowline', productVersion: '3.0.0',
     devicePixelRatio: Math.min(2, window.devicePixelRatio || 1), showBanner: (m, t) => { if (t === 'error') fail(m); else console.warn(m); }
   }).then(g => { window.game = g; $('load').style.opacity = 0; $('load').style.pointerEvents = 'none'; setTimeout(() => $('load').style.display = 'none', 700); }).catch(fail);
   document.body.appendChild(s);
