@@ -12,14 +12,35 @@ html,body{margin:0;height:100%;overflow:hidden;background:#3f97c6;touch-action:n
 #load b{font-size:52px;font-weight:600;text-shadow:0 2px 0 #1a3d66,0 0 6px #1a3d66}
 #bar{width:210px;height:10px;border-radius:9px;background:#1a3d6655;overflow:hidden}#bar i{display:block;height:100%;width:0;border-radius:9px;background:#d9472e}
 #msg{font-size:16px;color:#fffbf0;text-shadow:0 1px 3px #1a3d66;max-width:80vw;text-align:center;white-space:pre-line;user-select:text;-webkit-user-select:text}
+#sheet{position:fixed;inset:0;display:none;align-items:flex-end;justify-content:center;background:#1a3d6655;z-index:9}#sheet.on{display:flex}
+#sheet>div{box-sizing:border-box;width:100%;max-width:420px;padding:22px 24px calc(22px + env(safe-area-inset-bottom));border-radius:26px 26px 0 0;background:#f8f3e7;color:#1a3d66;text-align:center}
+#sheet h2{margin:0 0 8px;font-size:23px;font-weight:500}#sheet p{margin:0 0 12px;font-size:16px;line-height:1.5;text-align:left}
+#sheet textarea{box-sizing:border-box;width:100%;height:112px;padding:10px 12px;border:2px solid #1a3d6644;border-radius:14px;background:#fffef9;color:#1a3d66;font:16px/1.4 "PingFang SC",sans-serif;resize:none;touch-action:auto;user-select:text;-webkit-user-select:text}
+#sheet button{width:100%;height:52px;margin-top:10px;border:0;border-radius:26px;background:#d9472e;color:#fffbf0;font:20px "Kaiti SC","STKaiti","PingFang SC",sans-serif}#sheet button+button{background:#fffef9;color:#1a3d66;box-shadow:inset 0 0 0 2px #1a3d6644}
 </style>
 </head>
 <body>
 <canvas id="c" tabindex="-1"></canvas>
 <div id="load"><b>雪线之下</b><div id="bar"><i></i></div><div id="msg">正在准备雪山…</div></div>
+<div id="sheet"><div><h2></h2><p></p><textarea autocomplete="off" autocapitalize="off" spellcheck="false"></textarea><button></button><button></button></div></div>
 <script>
+// 复制、粘贴存档码：浏览器只许在手指点按的当下动剪贴板，引擎里的按钮赶不上，就用网页自己的按钮
 {
-  const SIZE = {"g.wasm.gz":6098870,"g.data.gz":11967182}, $ = i => document.getElementById(i), msg = t => $('msg').textContent = t, got = {};
+  const S = document.getElementById('sheet'), [h, p, t, a, b] = S.firstChild.children;
+  // 引擎会截走键盘，打字和粘贴时别让它收到
+  for (const n of ['keydown', 'keyup', 'keypress', 'paste', 'touchmove', 'contextmenu']) S.addEventListener(n, e => e.stopPropagation());
+  const open = (title, text, val, ok, no, fn) => { h.textContent = title; p.textContent = text; t.value = val; t.readOnly = !!val; a.textContent = ok; b.textContent = no; S.classList.add('on'); const t0 = performance.now(), end = v => { if (performance.now() - t0 < 350) return; if (fn(v) === false) return; t.blur(); S.classList.remove('on'); a.onclick = b.onclick = null; const c = document.getElementById('c'); if (c) c.focus({ preventScroll: true }); }; a.onclick = () => end(1); b.onclick = () => end(0); };
+  const old = v => { try { t.value = v; t.focus(); t.select(); t.setSelectionRange(0, v.length); return document.execCommand('copy'); } catch { return false; } };
+  window.snow = {
+    copy(v, done) {
+      const hand = () => open('复制存档码', '点一下「复制」。要是没反应，就长按下面的文字，全选再复制。', v, '复制', '好了', ok => { if (!ok) { done('cancel'); return; } const go = r => { if (r) { S.classList.remove('on'); done('copied'); } else a.textContent = '没复制上，请长按文字'; }; if (navigator.clipboard?.writeText) navigator.clipboard.writeText(v).then(() => go(true), () => go(old(v))); else go(old(v)); return false; });
+      if (navigator.clipboard?.writeText && !/iP(hone|ad|od)|Macintosh.*Mobile/.test(navigator.userAgent)) navigator.clipboard.writeText(v).then(() => done('copied'), hand); else hand();
+    },
+    ask(done) { open('找回进度', '把存下的整段话粘贴到这里：长按空白处，选「粘贴」。', '', '找回进度', '算了', ok => done(ok ? 'text:' + t.value : 'cancel')); }
+  };
+}
+{
+  const SIZE = {"g.wasm.gz":6181281,"g.data.gz":12008709}, $ = i => document.getElementById(i), msg = t => $('msg').textContent = t, got = {};
   const total = Object.values(SIZE).reduce((a, b) => a + b, 0) || 1;
   // 大文件是压缩过的，边下边解，顺便报进度
   const raw = window.fetch.bind(window);
@@ -35,9 +56,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:#3f97c6;touch-action:n
   const fail = e => { const m = String(e && e.message || e); if (/ResizeObserver/.test(m)) return; $('load').style.cssText = 'opacity:1'; msg('没能打开，把这行字截图给我：\n' + m.slice(0, 300)); };
   addEventListener('unhandledrejection', e => fail(e.reason));
   for (const n of ['touchmove', 'gesturestart', 'contextmenu', 'dblclick']) document.addEventListener(n, e => e.preventDefault(), { passive: false });
-  const s = document.createElement('script'); s.src = 'b-5efa4f25/g.loader.js'; s.onerror = () => fail('加载器没下到');
+  const s = document.createElement('script'); s.src = 'b-4f1fb563/g.loader.js'; s.onerror = () => fail('加载器没下到');
   s.onload = () => createTuanjieInstance($('c'), {
-    dataUrl: 'b-5efa4f25/g.data.gz', frameworkUrl: 'b-5efa4f25/g.framework.js', codeUrl: 'b-5efa4f25/g.wasm.gz', streamingAssetsUrl: 'StreamingAssets', companyName: 'Snowline', productName: 'Snowline', productVersion: '3.0.0',
+    dataUrl: 'b-4f1fb563/g.data.gz', frameworkUrl: 'b-4f1fb563/g.framework.js', codeUrl: 'b-4f1fb563/g.wasm.gz', streamingAssetsUrl: 'StreamingAssets', companyName: 'Snowline', productName: 'Snowline', productVersion: '3.0.0',
     devicePixelRatio: Math.min(2, window.devicePixelRatio || 1), showBanner: (m, t) => { if (t === 'error') fail(m); else console.warn(m); }
   }).then(g => { window.game = g; $('load').style.opacity = 0; $('load').style.pointerEvents = 'none'; setTimeout(() => $('load').style.display = 'none', 700); }).catch(fail);
   document.body.appendChild(s);
