@@ -2,8 +2,8 @@
 <html lang="zh-CN">
 <head><meta name="robots" content="noindex">
 <meta charset="utf-8">
-<title>雪线之下 · 引擎试滑版</title>
-<meta name="claude:search" content="雪线之下的新引擎试滑版：一款 3D 滑雪躲雪崩的小游戏。竖屏左右拖动转弯，往上滑起跳，点按钮御风加速，雪崩在身后追。手绘动画风的雪山、松林和山村。endless ski game, avalanche runner.">
+<title>滑雪骑遇记 · 引擎试滑版</title>
+<meta name="claude:search" content="滑雪骑遇记的新引擎试滑版：一款 3D 滑雪躲雪崩的小游戏。竖屏左右拖动转弯，往上滑起跳，点按钮御风加速，雪崩在身后追。手绘动画风的雪山、松林和山村。endless ski game, avalanche runner.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:#3f97c6;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;font-family:"Kaiti SC","STKaiti","PingFang SC",sans-serif}
@@ -21,7 +21,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#3f97c6;touch-action:n
 </head>
 <body>
 <canvas id="c" tabindex="-1"></canvas>
-<div id="load"><b>雪线之下</b><div id="bar"><i></i></div><div id="msg">正在准备雪山…</div></div>
+<div id="load"><b>滑雪骑遇记</b><div id="bar"><i></i></div><div id="msg">正在准备雪山…</div></div>
 <div id="sheet"><div><h2></h2><img alt=""><p></p><textarea autocomplete="off" autocapitalize="off" spellcheck="false"></textarea><button></button><button></button></div></div>
 <script>
 // 复制、粘贴存档码：浏览器只许在手指点按的当下动剪贴板，引擎里的按钮赶不上，就用网页自己的按钮
@@ -67,7 +67,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#3f97c6;touch-action:n
 // 切到后台，声音也停住；回来再接着放
 { const L = [], A = window.AudioContext || window.webkitAudioContext; if (A) { const N = class extends A { constructor(...a) { super(...a); L.push(this); } }; window.AudioContext = N; window.webkitAudioContext = N; } document.addEventListener('visibilitychange', () => { for (const c of L) (document.hidden ? c.suspend() : c.resume()).catch(() => {}); }); }
 {
-  const SIZE = {"g.wasm.gz":5346012,"g.data.gz":8907059}, $ = i => document.getElementById(i), msg = t => $('msg').textContent = t, got = {};
+  const SIZE = {"g.wasm.gz":5354541,"g.data.gz":8999583}, $ = i => document.getElementById(i), msg = t => $('msg').textContent = t, got = {};
   const total = Object.values(SIZE).reduce((a, b) => a + b, 0) || 1;
   // 大文件是压缩过的，边下边解，顺便报进度
   const raw = window.fetch.bind(window);
@@ -91,9 +91,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:#3f97c6;touch-action:n
   const fail = e => { const m = String(e && e.message || e); if (/ResizeObserver/.test(m)) return; $('load').style.cssText = 'opacity:1'; msg('没能打开，把这行字截图给我：\n' + m.slice(0, 300)); };
   addEventListener('unhandledrejection', e => fail(e.reason));
   for (const n of ['touchmove', 'gesturestart', 'contextmenu', 'dblclick']) document.addEventListener(n, e => { if (n === 'contextmenu' && e.target.tagName === 'IMG') return; /* 长按照片要能存 */ e.preventDefault(); }, { passive: false });
-  const s = document.createElement('script'); s.src = 'b-12538388/g.loader.js'; s.onerror = () => fail('加载器没下到');
+  const s = document.createElement('script'); s.src = 'b-ec60fd52/g.loader.js'; s.onerror = () => fail('加载器没下到');
   s.onload = () => createTuanjieInstance($('c'), {
-    dataUrl: 'b-12538388/g.data.gz', frameworkUrl: 'b-12538388/g.framework.js', codeUrl: 'b-12538388/g.wasm.gz', streamingAssetsUrl: 'b-12538388/later', companyName: 'Snowline', productName: 'Snowline', productVersion: '3.0.0',
+    dataUrl: 'b-ec60fd52/g.data.gz', frameworkUrl: 'b-ec60fd52/g.framework.js', codeUrl: 'b-ec60fd52/g.wasm.gz', streamingAssetsUrl: 'b-ec60fd52/later', companyName: 'Snowline', productName: 'Snowline', productVersion: '3.0.0',
     devicePixelRatio: Math.min(2, window.devicePixelRatio || 1), showBanner: (m, t) => { if (t === 'error') fail(m); else console.warn(m); }
   }).then(g => { window.game = g; $('load').style.opacity = 0; $('load').style.pointerEvents = 'none'; setTimeout(() => $('load').style.display = 'none', 700); }).catch(fail);
   document.body.appendChild(s);
