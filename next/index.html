@@ -8,9 +8,9 @@
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:#3f97c6;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;font-family:"Kaiti SC","STKaiti","PingFang SC",sans-serif}
 #c{position:fixed;inset:0;width:100%;height:100%;display:block;outline:0}
-@font-face{font-family:snowkai;src:url(b-f669a525/load.woff2) format("woff2");font-display:swap}
+@font-face{font-family:snowkai;src:url(b-b6ca5f08/load.woff2) format("woff2");font-display:swap}
 #load{position:fixed;inset:0;overflow:hidden;color:#1a3d66;background:linear-gradient(#2879b3,#4aa3cd 46%,#a8d4e0 69%,#f4f3ea 71%);transition:opacity .6s;font-family:snowkai,"Kaiti SC","STKaiti","PingFang SC",sans-serif;text-align:center}
-#pic{position:absolute;inset:0;background:url(b-f669a525/load.webp) 50% 74%/cover no-repeat;opacity:0;transition:opacity .5s;animation:near 26s ease-out both}#pic.on{opacity:1}@keyframes near{from{transform:scale(1.001)}to{transform:scale(1.07)}}
+#pic{position:absolute;inset:0;background:url(b-b6ca5f08/load.webp) 50% 74%/cover no-repeat;opacity:0;transition:opacity .5s;animation:near 26s ease-out both}#pic.on{opacity:1}@keyframes near{from{transform:scale(1.001)}to{transform:scale(1.07)}}
 #load b{position:absolute;left:0;right:0;top:15.5%;font-size:min(16.6vw,10.5vh);line-height:1.2;font-weight:400;color:#fffbf0;-webkit-text-stroke:.13em #1a3d66;paint-order:stroke fill;text-shadow:0 .05em .1em #1a3d6699}
 #fall i{position:absolute;top:-4%;border-radius:50%;background:#fff;opacity:.85;animation:fall linear infinite}@keyframes fall{to{transform:translate3d(var(--x),108vh,0)}}
 #low{position:absolute;left:0;right:0;bottom:calc(2.2% + env(safe-area-inset-bottom));padding:0 20px}
@@ -75,18 +75,18 @@ html,body{margin:0;height:100%;overflow:hidden;background:#3f97c6;touch-action:n
 // 切到后台，声音也停住；回来再接着放
 { const L = [], A = window.AudioContext || window.webkitAudioContext; if (A) { const N = class extends A { constructor(...a) { super(...a); L.push(this); } }; window.AudioContext = N; window.webkitAudioContext = N; } document.addEventListener('visibilitychange', () => { for (const c of L) (document.hidden ? c.suspend() : c.resume()).catch(() => {}); }); }
 {
-  const SIZE = {"g.data.gz":8999732,"g.data.br":8402088,"g.wasm.gz":5354815,"g.wasm.br":3871260,"g.framework.js":423783,"g.loader.js":13216}, $ = i => document.getElementById(i), msg = t => { if ($('msg').textContent !== t) $('msg').textContent = t; }, got = {}, T0 = performance.now();
+  const SIZE = {"g.data.gz":9031805,"g.data.br":8432790,"g.wasm.gz":5381082,"g.wasm.br":3908312,"g.framework.js":425262,"g.loader.js":13216}, $ = i => document.getElementById(i), msg = t => { if ($('msg').textContent !== t) $('msg').textContent = t; }, got = {}, T0 = performance.now();
   // 加载画面：土拨鼠沿着雪道往下滑，雪崩在后面追；下面轮着讲玩法。字体只带这里用到的字，见 tools/web.mjs
-  const TIPS = /*TIPS*/['左右拖动转弯，往上滑起跳', '追上动物，贴近它就能骑上去', '伙伴能一只叠一只，撞一下只掉最上面那只', '在空中转一圈再落地，会往前冲一截', '飞着的时候，雪崩追不上你', '从跳台起飞，雪鹰会来接你', '赚到的风絮，能换行装，也能布置小屋', '装备越好，滑得越远', '土拨鼠会打洞，从树和石头底下钻过去']/**/;
-  { const im = new Image(); im.onload = () => $('pic').classList.add('on'); im.src = 'b-f669a525/load.webp'; let h = ''; for (let i = 0; i < 26; i++) { const s = 2 + Math.random() * 5, d = 5 + Math.random() * 8; h += `<i style="left:${(Math.random() * 104 - 2).toFixed(1)}%;width:${s.toFixed(1)}px;height:${s.toFixed(1)}px;animation-duration:${d.toFixed(1)}s;animation-delay:-${(Math.random() * d).toFixed(1)}s;--x:${(Math.random() * 90 - 60).toFixed(0)}px"></i>`; } $('fall').innerHTML = h; }
+  const TIPS = /*TIPS*/['左右拖动转弯，往上滑起跳', '追上动物，贴近它就能骑上去', '伙伴能一只叠一只，撞一下只掉最上面那只', '在空中转一圈再落地，会往前冲一截', '人在空中不会被埋，落稳后赶快冲刺', '从跳台起飞，雪鹰会来接你', '赚到的风絮，能换行装，也能布置小屋', '越往下滑，雪崩越快，留点风势加速', '土拨鼠会打洞，从树和石头底下钻过去']/**/;
+  { const im = new Image(); im.onload = () => $('pic').classList.add('on'); im.src = 'b-b6ca5f08/load.webp'; let h = ''; for (let i = 0; i < 26; i++) { const s = 2 + Math.random() * 5, d = 5 + Math.random() * 8; h += `<i style="left:${(Math.random() * 104 - 2).toFixed(1)}%;width:${s.toFixed(1)}px;height:${s.toFixed(1)}px;animation-duration:${d.toFixed(1)}s;animation-delay:-${(Math.random() * d).toFixed(1)}s;--x:${(Math.random() * 90 - 60).toFixed(0)}px"></i>`; } $('fall').innerHTML = h; }
   let shown = 0, goal = .02, alive = true, tipN = Math.floor(Math.random() * TIPS.length); const way = $('way'), LEN = way.getTotalLength(); $('tip').textContent = TIPS[tipN];
   (function draw() { if (!alive) return; shown += (goal - shown) * .12; const k = Math.min(1, shown) * .94, p = way.getPointAtLength(k * LEN), q = way.getPointAtLength(Math.max(0, k * LEN - 34)); way.setAttribute('stroke-dasharray', `${k * 100} 200`); $('me').style.transform = `translate(${p.x}px,${p.y}px)`; $('ava').style.transform = `translate(${q.x}px,${q.y}px)`; requestAnimationFrame(draw); })();
-  const talk = setInterval(() => { $('tip').style.opacity = 0; setTimeout(() => { $('tip').textContent = TIPS[tipN = (tipN + 1) % TIPS.length]; $('tip').style.opacity = 1; }, 350); }, 3600);
+  const talk = setInterval(() => { $('tip').style.opacity = 0; setTimeout(() => { if (!alive) return; $('tip').textContent = TIPS[tipN = (tipN + 1) % TIPS.length]; $('tip').style.opacity = 1; }, 350); }, 3600);
   // 新一点的浏览器认得 brotli，能少下一两兆；不认得的用 gzip
   let BR = false; try { new DecompressionStream('brotli'); BR = true; } catch { /* 用 gzip */ }
   const NAME = { 'g.data.gz': BR ? 'g.data.br' : 'g.data.gz', 'g.wasm.gz': BR ? 'g.wasm.br' : 'g.wasm.gz', 'g.framework.js': 'g.framework.js', 'g.loader.js': 'g.loader.js' }, total = Object.values(NAME).reduce((a, n) => a + (SIZE[n] || 0), 0) || 1;
   // 下过的东西自己存在手机里。目录名带内容的编号（b-…），内容变了目录就变，所以存着的永远不会过期；只靠浏览器的缓存不行：网址那边只让存十分钟，过后常常整个重下
-  const BASE = new URL('b-f669a525/g.', location.href).href.slice(0, -2), VER = (/\/(b-[0-9a-f]{8})\/$/.exec(BASE) || [])[1], late = (p, ms) => Promise.race([p, new Promise(f => setTimeout(f, ms))]), KEEP = [];
+  const BASE = new URL('b-b6ca5f08/g.', location.href).href.slice(0, -2), VER = (/\/(b-[0-9a-f]{8})\/$/.exec(BASE) || [])[1], late = (p, ms) => Promise.race([p, new Promise(f => setTimeout(f, ms))]), KEEP = [];
   const box = VER && window.caches ? late(caches.open('ski-' + VER).catch(() => null), 1500) : Promise.resolve(null);
   const old = async (n, size) => { try { const c = await box, r = c && await late(c.match(BASE + n), 1500), b = r && await r.blob(); return b && (!size || b.size === size) ? b : null; } catch { return null; } };
   const keep = (n, b) => { if (VER) KEEP.push([n, b]); if (window.game) save(); }; let busy = false;
@@ -123,7 +123,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#3f97c6;touch-action:n
   const js = async k => URL.createObjectURL(await JOB[k]);
   (async () => { const s = document.createElement('script'); s.src = await js('g.loader.js'); const fw = await js('g.framework.js'); s.onerror = () => fail('加载器没下到');
   s.onload = () => createTuanjieInstance($('c'), {
-    dataUrl: 'b-f669a525/g.data.gz', frameworkUrl: fw, codeUrl: 'b-f669a525/g.wasm.gz', streamingAssetsUrl: 'b-f669a525/later', companyName: 'Snowline', productName: 'Snowline', productVersion: '3.0.0',
+    dataUrl: 'b-b6ca5f08/g.data.gz', frameworkUrl: fw, codeUrl: 'b-b6ca5f08/g.wasm.gz', streamingAssetsUrl: 'b-b6ca5f08/later', companyName: 'Snowline', productName: 'Snowline', productVersion: '3.0.0',
     devicePixelRatio: Math.min(2, window.devicePixelRatio || 1), showBanner: (m, t) => { if (t === 'error') fail(m); else console.warn(m); }
   }).then(g => { window.game = g; goal = 1; $('load').style.opacity = 0; $('load').style.pointerEvents = 'none'; setTimeout(() => { $('load').style.display = 'none'; alive = false; clearInterval(talk); $('load').innerHTML = '<div id="msg"></div>'; for (const k in JOB) delete JOB[k]; }, 700); setTimeout(save, 2500); }).catch(fail);
   document.body.appendChild(s); })().catch(fail);
