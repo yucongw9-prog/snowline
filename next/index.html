@@ -9,9 +9,9 @@
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:#3f97c6;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;font-family:"Kaiti SC","STKaiti","PingFang SC",sans-serif}
 #c{position:fixed;inset:0;width:100%;height:100%;display:block;outline:0}
-@font-face{font-family:snowkai;src:url(b-b6ca5f08/load.woff2) format("woff2");font-display:swap}
+@font-face{font-family:snowkai;src:url(b-a2b33cc9/load.woff2) format("woff2");font-display:swap}
 #load{position:fixed;inset:0;overflow:hidden;color:#1a3d66;background:linear-gradient(#2879b3,#4aa3cd 46%,#a8d4e0 69%,#f4f3ea 71%);transition:opacity .6s;font-family:snowkai,"Kaiti SC","STKaiti","PingFang SC",sans-serif;text-align:center}
-#pic{position:absolute;inset:0;background:url(b-b6ca5f08/load.webp) 50% 74%/cover no-repeat;opacity:0;transition:opacity .5s;animation:near 26s ease-out both}#pic.on{opacity:1}@keyframes near{from{transform:scale(1.001)}to{transform:scale(1.07)}}
+#pic{position:absolute;inset:0;background:url(b-a2b33cc9/load.webp) 50% 74%/cover no-repeat;opacity:0;transition:opacity .5s;animation:near 26s ease-out both}#pic.on{opacity:1}@keyframes near{from{transform:scale(1.001)}to{transform:scale(1.07)}}
 #load b{position:absolute;left:0;right:0;top:15.5%;font-size:min(16.6vw,10.5vh);line-height:1.2;font-weight:400;color:#fffbf0;-webkit-text-stroke:.13em #1a3d66;paint-order:stroke fill;text-shadow:0 .05em .1em #1a3d6699}
 #fall i{position:absolute;top:-4%;border-radius:50%;background:#fff;opacity:.85;animation:fall linear infinite}@keyframes fall{to{transform:translate3d(var(--x),108vh,0)}}
 #low{position:absolute;left:0;right:0;bottom:calc(2.2% + env(safe-area-inset-bottom));padding:0 20px}
@@ -77,22 +77,24 @@ html,body{margin:0;height:100%;overflow:hidden;background:#3f97c6;touch-action:n
 // 切到后台，声音也停住；回来再接着放
 { const L = [], A = window.AudioContext || window.webkitAudioContext; if (A) { const N = class extends A { constructor(...a) { super(...a); L.push(this); } }; window.AudioContext = N; window.webkitAudioContext = N; } document.addEventListener('visibilitychange', () => { for (const c of L) (document.hidden ? c.suspend() : c.resume()).catch(() => {}); }); }
 {
-  const SIZE = {"g.data.gz":9031805,"g.data.br":8432790,"g.wasm.gz":5381082,"g.wasm.br":3908312,"g.framework.js":425262,"g.loader.js":13216}, $ = i => document.getElementById(i), msg = t => { if ($('msg').textContent !== t) $('msg').textContent = t; }, got = {}, T0 = performance.now();
+  const SIZE = {"g.data.gz":9032494,"g.data.br":8442204,"g.wasm.gz":5382235,"g.wasm.br":3915250,"g.framework.js":425267,"g.loader.js":13216}, $ = i => document.getElementById(i), msg = t => { if ($('msg').textContent !== t) $('msg').textContent = t; }, got = {}, T0 = performance.now();
   // 加载画面：土拨鼠沿着雪道往下滑，雪崩在后面追；下面轮着讲玩法。字体只带这里用到的字，见 tools/web.mjs
   const TIPS = /*TIPS*/['左右拖动转弯，往上滑起跳', '追上动物，贴近它就能骑上去', '伙伴能一只叠一只，撞一下只掉最上面那只', '在空中转一圈再落地，会往前冲一截', '人在空中不会被埋，落稳后赶快冲刺', '从跳台起飞，雪鹰会来接你', '赚到的风絮，能换行装，也能布置小屋', '越往下滑，雪崩越快，留点风势加速', '土拨鼠会打洞，从树和石头底下钻过去']/**/;
-  { const im = new Image(); im.onload = () => $('pic').classList.add('on'); im.src = 'b-b6ca5f08/load.webp'; let h = ''; for (let i = 0; i < 26; i++) { const s = 2 + Math.random() * 5, d = 5 + Math.random() * 8; h += `<i style="left:${(Math.random() * 104 - 2).toFixed(1)}%;width:${s.toFixed(1)}px;height:${s.toFixed(1)}px;animation-duration:${d.toFixed(1)}s;animation-delay:-${(Math.random() * d).toFixed(1)}s;--x:${(Math.random() * 90 - 60).toFixed(0)}px"></i>`; } $('fall').innerHTML = h; }
+  { const im = new Image(); im.onload = () => $('pic').classList.add('on'); im.src = 'b-a2b33cc9/load.webp'; let h = ''; for (let i = 0; i < 26; i++) { const s = 2 + Math.random() * 5, d = 5 + Math.random() * 8; h += `<i style="left:${(Math.random() * 104 - 2).toFixed(1)}%;width:${s.toFixed(1)}px;height:${s.toFixed(1)}px;animation-duration:${d.toFixed(1)}s;animation-delay:-${(Math.random() * d).toFixed(1)}s;--x:${(Math.random() * 90 - 60).toFixed(0)}px"></i>`; } $('fall').innerHTML = h; }
   let shown = 0, goal = .02, alive = true, tipN = Math.floor(Math.random() * TIPS.length); const way = $('way'), LEN = way.getTotalLength(); $('tip').textContent = TIPS[tipN];
   (function draw() { if (!alive) return; shown += (goal - shown) * .12; const k = Math.min(1, shown) * .94, p = way.getPointAtLength(k * LEN), q = way.getPointAtLength(Math.max(0, k * LEN - 34)); way.setAttribute('stroke-dasharray', `${k * 100} 200`); $('me').style.transform = `translate(${p.x}px,${p.y}px)`; $('ava').style.transform = `translate(${q.x}px,${q.y}px)`; requestAnimationFrame(draw); })();
   const talk = setInterval(() => { $('tip').style.opacity = 0; setTimeout(() => { if (!alive) return; $('tip').textContent = TIPS[tipN = (tipN + 1) % TIPS.length]; $('tip').style.opacity = 1; }, 350); }, 3600);
   // 新一点的浏览器认得 brotli，能少下一两兆；不认得的用 gzip
   let BR = false; try { new DecompressionStream('brotli'); BR = true; } catch { /* 用 gzip */ }
   const NAME = { 'g.data.gz': BR ? 'g.data.br' : 'g.data.gz', 'g.wasm.gz': BR ? 'g.wasm.br' : 'g.wasm.gz', 'g.framework.js': 'g.framework.js', 'g.loader.js': 'g.loader.js' }, total = Object.values(NAME).reduce((a, n) => a + (SIZE[n] || 0), 0) || 1;
-  // 发布时填入同源文件长度、SHA-256 和上一版可选更新包。开发目录直接使用完整文件。
-  const UPDATE = /*UPDATE*/{"files":{"g.data.gz":[9031805,"e7272c70187248641b2417e62205628c83da710e53ed6cb8c9413ac56ce9b388"],"g.data.br":[8432790,"6559a2ff1c4bac22e4f00685a4647c45b0f976cc156661868e28a58a7fc0bdac"],"g.wasm.gz":[5381082,"5587734d37e35a96461b1713ffef610ba7f31f45102f1ad50380828f6b6dcfe2"],"g.wasm.br":[3908312,"082e0b34d199e87443ff8cca18578df23079e9cb756a168952ba13ecf530a16a"],"g.framework.js":[425262,"d962c89b4d52f02e00bd70cbedc3bc81f9d09bbd4e6fac86b01089e7479a0340"],"g.loader.js":[13216,"7fde2723c903957809de6c01efb0fe13be00a0fe217a89fc56330faa7fa26e43"],"later/calm.mp3":[435766,"1fb17502298d86d75430683108bf8fae0b819a41801c61806aa7065d140e4469"],"later/ride.mp3":[2696297,"1f8bbf2823c5af3979559a7bf07364c7cf192999ac6c40ef783706cb79a6a9e6"],"later/chase.mp3":[460844,"49eb7c46b5708a516e13ca226cdc1bb94bd66ac8e77b87aeec2bfaa89a480113"],"later/pics":[4215172,"c4d73ac01b25d87a70498f3d7c78bb8ee89db0580f9880d6352cd2138bc094ed"]},"items":{"g.data.gz":{"raw":[11255832,"0b8f58f52e34035fdfd651e910803d65bfb18ff3d4676c1282d73dd9a94067ff"],"old":[11223064,"046f8c21a2eab24b64a8fb986e1adbf520e00d23db2a3066b1788977dafbdcee"],"patch":["update/f669a525-b6ca5f08/g.data-9ad81a2cfcaf.gz",1089799,"9ad81a2cfcaf6a0d2fbdf11bccf9f535aade58a8bbd34ccadb0fbbcaef045af6"]},"g.wasm.gz":{"raw":[16165871,"b2482170cf9cf92d8955c0236e1b23ef745d6b70c8f7cdf76f12341ae46db698"],"old":[16104431,"909317fc943b7594650c092cdc2aa88f58036c6a09920a854654c36c96d38709"],"patch":["update/f669a525-b6ca5f08/g.wasm-027014fa8645.gz",2000084,"027014fa8645f858d1a2a329bd5d647614d6cdce04c21e6030ea01c1b2118cab"]},"g.framework.js":{"raw":[425262,"d962c89b4d52f02e00bd70cbedc3bc81f9d09bbd4e6fac86b01089e7479a0340"],"old":[423783,"d02c18d70c54cd9b974f5ebdc56d92b40d50325f3680a1e23dc3a3e291e82289"],"patch":["update/f669a525-b6ca5f08/g.framework.js-b51fa77a2541.gz",1928,"b51fa77a25410d38f02d172d3a60d55d2d8701e8c47c73abaef7b5ffc88a6a60"]},"g.loader.js":{"raw":[13216,"7fde2723c903957809de6c01efb0fe13be00a0fe217a89fc56330faa7fa26e43"],"old":[13216,"7fde2723c903957809de6c01efb0fe13be00a0fe217a89fc56330faa7fa26e43"]},"later/calm.mp3":{"raw":[435766,"1fb17502298d86d75430683108bf8fae0b819a41801c61806aa7065d140e4469"],"old":[435766,"1fb17502298d86d75430683108bf8fae0b819a41801c61806aa7065d140e4469"]},"later/ride.mp3":{"raw":[2696297,"1f8bbf2823c5af3979559a7bf07364c7cf192999ac6c40ef783706cb79a6a9e6"],"old":[2696297,"1f8bbf2823c5af3979559a7bf07364c7cf192999ac6c40ef783706cb79a6a9e6"]},"later/chase.mp3":{"raw":[460844,"49eb7c46b5708a516e13ca226cdc1bb94bd66ac8e77b87aeec2bfaa89a480113"],"old":[460844,"49eb7c46b5708a516e13ca226cdc1bb94bd66ac8e77b87aeec2bfaa89a480113"]},"later/pics":{"raw":[4215172,"c4d73ac01b25d87a70498f3d7c78bb8ee89db0580f9880d6352cd2138bc094ed"],"old":[4198836,"187eeae12b80cbff0e91fb5a878a7468595455d27989f166eba14a72e98705da"],"patch":["update/f669a525-b6ca5f08/pics-d695e7da4045.gz",973535,"d695e7da404564bbfd0a1fd6e8b4626bdc52fb13623980ecf7b9e272091a08c3"]}},"from":"f669a525"}/**/;
-  const BASE = new URL('b-b6ca5f08/g.', location.href).href.slice(0, -2);
+  // 发布时填入同源文件长度、SHA-256 和近期版本可选更新包。开发目录直接使用完整文件。
+  const UPDATE = /*UPDATE*/{"files":{"g.data.gz":[9032494,"aacc921ee2d711745b346f12849d70a2fb9c1a6f07df377d8936fda30e43a673"],"g.data.br":[8442204,"52a4304d017c9e67f886a28012078252ab0f4185f76f96bc7c25028a2053621c"],"g.wasm.gz":[5382235,"6a58968aef0e4e45c39885a7f7e49e379fffeab70f91e8f155ef451017ad6307"],"g.wasm.br":[3915250,"55b5279bea527cb2208f8d6d5c6038d7ea374ab5ade62cc00d0c60a52869a512"],"g.framework.js":[425267,"c5ed24b3ecf5b7e7a9d461c142af3b81e6c9fbd26ba9b26e4f31225cbbfb01b3"],"g.loader.js":[13216,"7fde2723c903957809de6c01efb0fe13be00a0fe217a89fc56330faa7fa26e43"],"later/calm.mp3":[435766,"1fb17502298d86d75430683108bf8fae0b819a41801c61806aa7065d140e4469"],"later/ride.mp3":[2696297,"1f8bbf2823c5af3979559a7bf07364c7cf192999ac6c40ef783706cb79a6a9e6"],"later/chase.mp3":[460844,"49eb7c46b5708a516e13ca226cdc1bb94bd66ac8e77b87aeec2bfaa89a480113"],"later/pics":[4215172,"c4d73ac01b25d87a70498f3d7c78bb8ee89db0580f9880d6352cd2138bc094ed"]},"items":{"g.data.gz":{"raw":[11257256,"dd8e3f4bf1691a704a9dbaf5acfa547397585b82d5c8d93e74bc515a38c39be8"],"old":[11255832,"0b8f58f52e34035fdfd651e910803d65bfb18ff3d4676c1282d73dd9a94067ff"],"patch":["update/b6ca5f08-a2b33cc9/g.data-528bf6ce5b9d.gz",135396,"528bf6ce5b9db7f86f6159505820847b57df750b6552dbc67880f19c2ee94b52"]},"g.wasm.gz":{"raw":[16169038,"820bd61c9b9eab185cabee276d460926bc6c259be425bed67a2b42011fd85977"],"old":[16165871,"b2482170cf9cf92d8955c0236e1b23ef745d6b70c8f7cdf76f12341ae46db698"],"patch":["update/b6ca5f08-a2b33cc9/g.wasm-bbc8b8d38602.gz",480766,"bbc8b8d386022712c686c4e52efdd310711c910aaa5f9326f1db88ec5b9782b5"]},"g.framework.js":{"raw":[425267,"c5ed24b3ecf5b7e7a9d461c142af3b81e6c9fbd26ba9b26e4f31225cbbfb01b3"],"old":[425262,"d962c89b4d52f02e00bd70cbedc3bc81f9d09bbd4e6fac86b01089e7479a0340"],"patch":["update/b6ca5f08-a2b33cc9/g.framework.js-4e81775a7734.gz",627,"4e81775a77345c2618a1adf4d6e17edea024fb755dab78e8e3c60fea086019c8"]},"g.loader.js":{"raw":[13216,"7fde2723c903957809de6c01efb0fe13be00a0fe217a89fc56330faa7fa26e43"],"old":[13216,"7fde2723c903957809de6c01efb0fe13be00a0fe217a89fc56330faa7fa26e43"]},"later/calm.mp3":{"raw":[435766,"1fb17502298d86d75430683108bf8fae0b819a41801c61806aa7065d140e4469"],"old":[435766,"1fb17502298d86d75430683108bf8fae0b819a41801c61806aa7065d140e4469"]},"later/ride.mp3":{"raw":[2696297,"1f8bbf2823c5af3979559a7bf07364c7cf192999ac6c40ef783706cb79a6a9e6"],"old":[2696297,"1f8bbf2823c5af3979559a7bf07364c7cf192999ac6c40ef783706cb79a6a9e6"]},"later/chase.mp3":{"raw":[460844,"49eb7c46b5708a516e13ca226cdc1bb94bd66ac8e77b87aeec2bfaa89a480113"],"old":[460844,"49eb7c46b5708a516e13ca226cdc1bb94bd66ac8e77b87aeec2bfaa89a480113"]},"later/pics":{"raw":[4215172,"c4d73ac01b25d87a70498f3d7c78bb8ee89db0580f9880d6352cd2138bc094ed"],"old":[4215172,"c4d73ac01b25d87a70498f3d7c78bb8ee89db0580f9880d6352cd2138bc094ed"]}},"from":"b6ca5f08","earlier":[{"items":{"g.data.gz":{"old":[11223064,"046f8c21a2eab24b64a8fb986e1adbf520e00d23db2a3066b1788977dafbdcee"],"patch":["update/f669a525-a2b33cc9/g.data-382ef6db9e69.gz",1177832,"382ef6db9e6966251c8aad863cb297f5c3ec83bf2c545bfcc7128bb38aad2bef"]},"g.wasm.gz":{"old":[16104431,"909317fc943b7594650c092cdc2aa88f58036c6a09920a854654c36c96d38709"],"patch":["update/f669a525-a2b33cc9/g.wasm-f862db4661ac.gz",2021911,"f862db4661ac28f95bf0f9e9350feb3c91eafb01a6a9dc4d46a427688d3dde6b"]},"g.framework.js":{"old":[423783,"d02c18d70c54cd9b974f5ebdc56d92b40d50325f3680a1e23dc3a3e291e82289"],"patch":["update/f669a525-a2b33cc9/g.framework.js-ea2386649f9c.gz",2131,"ea2386649f9c03f31dbfe235f1cbd21363fca84ee6697b2ac1fe3c47f11d702c"]},"g.loader.js":{"old":[13216,"7fde2723c903957809de6c01efb0fe13be00a0fe217a89fc56330faa7fa26e43"]},"later/calm.mp3":{"old":[435766,"1fb17502298d86d75430683108bf8fae0b819a41801c61806aa7065d140e4469"]},"later/ride.mp3":{"old":[2696297,"1f8bbf2823c5af3979559a7bf07364c7cf192999ac6c40ef783706cb79a6a9e6"]},"later/chase.mp3":{"old":[460844,"49eb7c46b5708a516e13ca226cdc1bb94bd66ac8e77b87aeec2bfaa89a480113"]},"later/pics":{"old":[4198836,"187eeae12b80cbff0e91fb5a878a7468595455d27989f166eba14a72e98705da"],"patch":["update/f669a525-a2b33cc9/pics-d695e7da4045.gz",973535,"d695e7da404564bbfd0a1fd6e8b4626bdc52fb13623980ecf7b9e272091a08c3"]}},"from":"f669a525"}]}/**/;
+  const BASE = new URL('b-a2b33cc9/g.', location.href).href.slice(0, -2);
   const VER = (/\/(b-[0-9a-f]{8})\/$/.exec(BASE) || [])[1];
-  const OLD = VER && UPDATE?.from ? 'b-' + UPDATE.from : '';
-  const PRIOR = OLD && new URL('../' + OLD + '/', BASE).href;
+  // 优先最近一版。跳过更新的玩家也能直接从自己的缓存升到本版，不串联下载。
+  const sources = VER && UPDATE?.from ? [UPDATE, ...(UPDATE.earlier || [])].map(({from, items}) => ({
+    ver: 'b-' + from, base: new URL('../b-' + from + '/', BASE).href, items
+  })) : [];
   const raw = window.fetch.bind(window), canCheck = Boolean(window.crypto?.subtle);
   const wait = ms => new Promise(r => setTimeout(r, ms));
   const limit = (job, ms = 1200) => Promise.race([job, wait(ms)]).catch(() => null);
@@ -141,18 +143,21 @@ html,body{margin:0;height:100%;overflow:hidden;background:#3f97c6;touch-action:n
     } catch { /* 尝试备用存储 */ }
     return backupStore(id);
   }
-  const box = limit(cacheOf(VER)), prior = limit(cacheOf(OLD, true));
+  const box = limit(cacheOf(VER));
+  const previous = source => source.cache || (source.cache = limit(cacheOf(source.ver, true)));
   async function get(db, url) {
     const c = await db;
     if (!c) return null;
     return limit((async () => { const r = await c.match(url); return r && r.blob(); })());
   }
+  let cleanupDue = false, cleaned = false;
   async function put(path, b) {
     try {
       const c = await box;
       if (c) await c.put(BASE + path, new Response(b, { headers: {
         'Content-Length': b.size, 'Content-Type': b.type || 'application/octet-stream'
       } }));
+      if (cleanupDue && !cleaned && !path.includes('?')) clean();
     } catch { /* 空间不足或无痕模式仍可直接玩 */ }
   }
   async function discard(path) {
@@ -309,10 +314,11 @@ html,body{margin:0;height:100%;overflow:hidden;background:#3f97c6;touch-action:n
     return new Blob([out], { type });
   }
   const candidates = k => k.endsWith('.gz') ? (BR ? [NAME[k], k] : [k]) : [k];
-  async function loadPrevious(k, spec) {
-    if (!(await prior)) return null;
+  async function loadPrevious(k, spec, source) {
+    const prior = await previous(source);
+    if (!prior) return null;
     for (const name of k.endsWith('.gz') ? [k + '.ready', ...candidates(k)] : [k]) {
-      const packed = await get(prior, PRIOR + name);
+      const packed = await get(prior, source.base + name);
       if (!packed) continue;
       const original = await unpack(packed, codec(name));
       if (await verified(original, spec.old)) return original;
@@ -333,14 +339,16 @@ html,body{margin:0;height:100%;overflow:hidden;background:#3f97c6;touch-action:n
         if (b && await verified(b, item.raw)) return [b, ''];
       }
     }
-    // 上一版丢失、浏览器禁用本地存储、校验失败或小包异常，逐文件改下完整包。
-    if (OLD && canCheck && item?.old && (item.patch || item.old[1] === item.raw[1])) {
+    // 某个文件缺失或损坏时，先找另一份可用缓存，最后只补这一个完整文件。
+    if (canCheck && item) for (const source of sources) {
+      const spec = source.items[k];
+      if (!spec?.old || (!spec.patch && spec.old[1] !== item.raw[1])) continue;
       try {
-        const old = await loadPrevious(k, item);
+        const old = await loadPrevious(k, spec, source);
         if (old) {
           let body = old;
-          if (item.patch) {
-            const [url, size, hash] = item.patch;
+          if (spec.patch) {
+            const [url, size, hash] = spec.patch;
             const patch = await download('../' + url, [size, hash], key, 2);
             body = await apply(old, patch, item.raw[0], mime(k));
           }
@@ -361,15 +369,18 @@ html,body{margin:0;height:100%;overflow:hidden;background:#3f97c6;touch-action:n
     JOB[k].catch(fail);
   }
   async function clean() {
-    // 让音乐和图册先复用上一版文件。只有新主包确实写入成功才移除过期资源。
+    // 只清理由本版替换的缓存，免得尚未关闭的老页面误删更新的版本。慢网等八个文件都写好。
+    cleanupDue = true;
     try {
       const c = await box;
-      if (!VER || !c) return;
+      if (!VER || !c || cleaned) return;
       const list = new Set((await c.keys()).map(r => r.url));
-      if (!Object.keys(NAME).every(k => [...candidates(k), k + '.ready'].some(n => list.has(BASE + n)))) return;
-      if (c.clearFiles) { const older = await prior; if (older?.clearFiles) await older.clearFiles(); return; }
-      for (const id of await caches.keys()) {
-        if ((/^ski-b-[0-9a-f]{8}$/.test(id) && id !== 'ski-' + VER) || /^snowline/.test(id)) await caches.delete(id);
+      if (cleaned || !Object.keys(UPDATE?.items || NAME).every(k => [...candidates(k), k + '.ready'].some(n => list.has(BASE + n)))) return;
+      cleaned = true;
+      if (!c.clearFiles) for (const id of await caches.keys()) if (/^snowline/.test(id)) await caches.delete(id);
+      for (const source of sources) {
+        if (c.clearFiles) await (await previous(source))?.clearFiles?.();
+        else await caches.delete('ski-' + source.ver);
       }
     } catch {}
   }
@@ -392,7 +403,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#3f97c6;touch-action:n
   const js = async k => URL.createObjectURL((await JOB[k])[0]);
   (async () => { await Promise.all(Object.values(JOB)); const s = document.createElement('script'); s.src = await js('g.loader.js'); const fw = await js('g.framework.js'); s.onerror = () => fail('加载器没下到');
   s.onload = () => createTuanjieInstance($('c'), {
-    dataUrl: 'b-b6ca5f08/g.data.gz', frameworkUrl: fw, codeUrl: 'b-b6ca5f08/g.wasm.gz', streamingAssetsUrl: 'b-b6ca5f08/later', companyName: 'Snowline', productName: 'Snowline', productVersion: '3.0.0',
+    dataUrl: 'b-a2b33cc9/g.data.gz', frameworkUrl: fw, codeUrl: 'b-a2b33cc9/g.wasm.gz', streamingAssetsUrl: 'b-a2b33cc9/later', companyName: 'Snowline', productName: 'Snowline', productVersion: '3.0.0',
     devicePixelRatio: Math.min(2, window.devicePixelRatio || 1), showBanner: (m, t) => { if (t === 'error') fail(m); else console.warn(m); }
   }).then(g => { window.game = g; goal = 1; $('load').style.opacity = 0; $('load').style.pointerEvents = 'none'; setTimeout(() => { $('load').style.display = 'none'; alive = false; clearInterval(talk); $('load').innerHTML = '<div id="msg"></div>'; for (const k in JOB) delete JOB[k]; }, 700); setTimeout(clean, 3000); }).catch(fail);
   document.body.appendChild(s); })().catch(fail);
