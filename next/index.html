@@ -232,7 +232,14 @@ html,body{margin:0;height:100%;overflow:hidden;background:#3f97c6;touch-action:n
       for (let attempt = 0; attempt < attempts; attempt++) {
         const ab = new AbortController();
         let timer;
-        const tick = () => { clearTimeout(timer); timer = setTimeout(() => ab.abort(), 7500); };
+        // 同一条 HTTP/2 连接上，另一个大文件在传时，排队的请求可能很久收不到首字节。
+        // 只有启动资源整体没有进展才重试。背景音和图册继续各自计时。
+        const ifIdle = () => {
+          const left = key && !failed ? 7500 - (performance.now() - lastProgress) : 0;
+          if (left > 0) timer = setTimeout(ifIdle, Math.ceil(left));
+          else ab.abort();
+        };
+        const tick = () => { clearTimeout(timer); timer = setTimeout(ifIdle, 7500); };
         try {
           tick();
           const r = await raw(address, {
@@ -364,8 +371,11 @@ html,body{margin:0;height:100%;overflow:hidden;background:#3f97c6;touch-action:n
     return [body, codec(n)];
   }
   const JOB = {};
-  for (const k of Object.keys(NAME)) {
-    JOB[k] = obtain(k, k).then(value => { progress(k, 1); return value; });
+  // 两个启动脚本先就绪，避免 14 MB 数据把很小的脚本堵在同一个下载队列里。
+  const startJob = k => obtain(k, k).then(value => { progress(k, 1); return value; });
+  const scripts = Promise.all(['g.loader.js', 'g.framework.js'].map(k => JOB[k] = startJob(k)));
+  for (const k of ['g.data.gz', 'g.wasm.gz']) {
+    JOB[k] = scripts.then(() => startJob(k));
     JOB[k].catch(fail);
   }
   async function clean() {
