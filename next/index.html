@@ -9,9 +9,9 @@
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:#3f97c6;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;font-family:"Kaiti SC","STKaiti","PingFang SC",sans-serif}
 #c{position:fixed;inset:0;width:100%;height:100%;display:block;outline:0}
-@font-face{font-family:snowkai;src:url(b-6e357c79/load.woff2) format("woff2");font-display:swap}
+@font-face{font-family:snowkai;src:url(b-70686cce/load.woff2) format("woff2");font-display:swap}
 #load{position:fixed;inset:0;overflow:hidden;color:#1a3d66;background:linear-gradient(#2879b3,#4aa3cd 46%,#a8d4e0 69%,#f4f3ea 71%);transition:opacity .6s;font-family:snowkai,"Kaiti SC","STKaiti","PingFang SC",sans-serif;text-align:center}
-#pic{position:absolute;inset:0;background:url(b-6e357c79/load.webp) 50% 74%/cover no-repeat;opacity:0;transition:opacity .5s;animation:near 26s ease-out both}#pic.on{opacity:1}@keyframes near{from{transform:scale(1.001)}to{transform:scale(1.07)}}
+#pic{position:absolute;inset:0;background:url(b-70686cce/load.webp) 50% 74%/cover no-repeat;opacity:0;transition:opacity .5s;animation:near 26s ease-out both}#pic.on{opacity:1}@keyframes near{from{transform:scale(1.001)}to{transform:scale(1.07)}}
 #load b{position:absolute;left:0;right:0;top:15.5%;font-size:min(16.6vw,10.5vh);line-height:1.2;font-weight:400;color:#fffbf0;-webkit-text-stroke:.13em #1a3d66;paint-order:stroke fill;text-shadow:0 .05em .1em #1a3d6699}
 #fall i{position:absolute;top:-4%;border-radius:50%;background:#fff;opacity:.85;animation:fall linear infinite}@keyframes fall{to{transform:translate3d(var(--x),108vh,0)}}
 #low{position:absolute;left:0;right:0;bottom:calc(2.2% + env(safe-area-inset-bottom));padding:0 20px}
@@ -77,10 +77,10 @@ html,body{margin:0;height:100%;overflow:hidden;background:#3f97c6;touch-action:n
 // 切到后台，声音也停住；回来再接着放
 { const L = [], A = window.AudioContext || window.webkitAudioContext; if (A) { const N = class extends A { constructor(...a) { super(...a); L.push(this); } }; window.AudioContext = N; window.webkitAudioContext = N; } document.addEventListener('visibilitychange', () => { for (const c of L) (document.hidden ? c.suspend() : c.resume()).catch(() => {}); }); }
 {
-  const SIZE = {"g.data.gz":9036842,"g.data.br":8437744,"g.wasm.gz":5398835,"g.wasm.br":3924125,"g.framework.js":425435,"g.loader.js":13216}, $ = i => document.getElementById(i), msg = t => { if ($('msg').textContent !== t) $('msg').textContent = t; }, got = {}, T0 = performance.now();
+  const SIZE = {"g.data.gz":8989994,"g.data.br":8408374,"g.wasm.gz":5401069,"g.wasm.br":3917545,"g.framework.js":425781,"g.loader.js":13216}, $ = i => document.getElementById(i), msg = t => { if ($('msg').textContent !== t) $('msg').textContent = t; }, got = {}, T0 = performance.now();
   // 加载画面：土拨鼠沿着雪道往下滑，雪崩在后面追；下面轮着讲玩法。字体只带这里用到的字，见 tools/web.mjs
   const TIPS = /*TIPS*/['左右拖动转弯，往上滑起跳', '追上动物，贴近它就能骑上去', '伙伴能一只叠一只，撞一下只掉最上面那只', '在空中转一圈再落地，会往前冲一截', '人在空中不会被埋，落稳后赶快冲刺', '从跳台起飞，雪鹰会来接你', '赚到的风絮，能换行装，也能布置小屋', '越往下滑，雪崩越快，留点风势加速', '土拨鼠会打洞，从树和石头底下钻过去']/**/;
-  { const im = new Image(); im.onload = () => $('pic').classList.add('on'); im.src = 'b-6e357c79/load.webp'; let h = ''; for (let i = 0; i < 26; i++) { const s = 2 + Math.random() * 5, d = 5 + Math.random() * 8; h += `<i style="left:${(Math.random() * 104 - 2).toFixed(1)}%;width:${s.toFixed(1)}px;height:${s.toFixed(1)}px;animation-duration:${d.toFixed(1)}s;animation-delay:-${(Math.random() * d).toFixed(1)}s;--x:${(Math.random() * 90 - 60).toFixed(0)}px"></i>`; } $('fall').innerHTML = h; }
+  { const im = new Image(); im.onload = () => $('pic').classList.add('on'); im.src = 'b-70686cce/load.webp'; let h = ''; for (let i = 0; i < 26; i++) { const s = 2 + Math.random() * 5, d = 5 + Math.random() * 8; h += `<i style="left:${(Math.random() * 104 - 2).toFixed(1)}%;width:${s.toFixed(1)}px;height:${s.toFixed(1)}px;animation-duration:${d.toFixed(1)}s;animation-delay:-${(Math.random() * d).toFixed(1)}s;--x:${(Math.random() * 90 - 60).toFixed(0)}px"></i>`; } $('fall').innerHTML = h; }
   let shown = 0, goal = .02, alive = true, tipN = Math.floor(Math.random() * TIPS.length); const way = $('way'), LEN = way.getTotalLength(); $('tip').textContent = TIPS[tipN];
   (function draw() { if (!alive) return; shown += (goal - shown) * .12; const k = Math.min(1, shown) * .94, p = way.getPointAtLength(k * LEN), q = way.getPointAtLength(Math.max(0, k * LEN - 34)); way.setAttribute('stroke-dasharray', `${k * 100} 200`); $('me').style.transform = `translate(${p.x}px,${p.y}px)`; $('ava').style.transform = `translate(${q.x}px,${q.y}px)`; requestAnimationFrame(draw); })();
   const talk = setInterval(() => { $('tip').style.opacity = 0; setTimeout(() => { if (!alive) return; $('tip').textContent = TIPS[tipN = (tipN + 1) % TIPS.length]; $('tip').style.opacity = 1; }, 350); }, 3600);
@@ -88,8 +88,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#3f97c6;touch-action:n
   let BR = false; try { new DecompressionStream('brotli'); BR = true; } catch { /* 用 gzip */ }
   const NAME = { 'g.data.gz': BR ? 'g.data.br' : 'g.data.gz', 'g.wasm.gz': BR ? 'g.wasm.br' : 'g.wasm.gz', 'g.framework.js': 'g.framework.js', 'g.loader.js': 'g.loader.js' }, total = Object.values(NAME).reduce((a, n) => a + (SIZE[n] || 0), 0) || 1;
   // 发布时填入同源文件长度、SHA-256 和近期版本可选更新包。开发目录直接使用完整文件。
-  const UPDATE = /*UPDATE*/{"files":{"g.data.gz":[9036842,"6be1c86f29a033820c2475ad69353cd3c73b5b21330d26c8bc24ff8aecb44f2b"],"g.data.br":[8437744,"dd81aef6e915103466d64708a5fc336a9540566125f2b23a769d57af9a3c58e3"],"g.wasm.gz":[5398835,"c607feaae0851eada206036bcf7645b2a38811c8cff164b934818d8a46570bae"],"g.wasm.br":[3924125,"a3c4c4cab6dcdbb612394ec5915cffb33b0ee1372f4cf3df76977188fff9f75c"],"g.framework.js":[425435,"1cdcb23dc37767fc9e18f9084c2c9035dc33f9b5bf63f33e1e88d6d26d3a2c94"],"g.loader.js":[13216,"7fde2723c903957809de6c01efb0fe13be00a0fe217a89fc56330faa7fa26e43"],"later/calm.mp3":[435766,"1fb17502298d86d75430683108bf8fae0b819a41801c61806aa7065d140e4469"],"later/ride.mp3":[2696297,"1f8bbf2823c5af3979559a7bf07364c7cf192999ac6c40ef783706cb79a6a9e6"],"later/chase.mp3":[460844,"49eb7c46b5708a516e13ca226cdc1bb94bd66ac8e77b87aeec2bfaa89a480113"],"later/pics":[4215172,"c4d73ac01b25d87a70498f3d7c78bb8ee89db0580f9880d6352cd2138bc094ed"]},"items":{"g.data.gz":{"raw":[11266508,"5c36f4284a795d1711c919a00f2b7e77178a542cd1850a56436a07126c0bbd5f"],"old":[11266394,"a50096ff60369c702638992905ce9e03c74f6990570f06609daac1690914fd05"],"patch":["update/f5df7dc7-6e357c79/g.data-ad4e2b877fe8.gz",42660,"ad4e2b877fe8b2817dd4fe5bb7cf292326f23603df5f50d372f94b40f561e845"]},"g.wasm.gz":{"raw":[16218400,"a368b3bf48112bf93d067b6c04bbee4e3a6b462334925c00ba15e6e26729a9e2"],"old":[16217562,"ff198c3551e68b764e18cd82d76bdbc3bb37a696b473c0dd76354b68d69a0dd0"],"patch":["update/f5df7dc7-6e357c79/g.wasm-026762eb4657.gz",404760,"026762eb465738ff9be7e7883edbc1fdf81dafe8e6fff8ba7a088706b1a764bf"]},"g.framework.js":{"raw":[425435,"1cdcb23dc37767fc9e18f9084c2c9035dc33f9b5bf63f33e1e88d6d26d3a2c94"],"old":[425435,"a165a2a29ad7f9a09bd0db116a89769878722cfd3f0b773a7020e2e7bb6c393d"],"patch":["update/f5df7dc7-6e357c79/g.framework.js-fc9b815c061a.gz",466,"fc9b815c061a9191b8586fc8cfef9f7a3238c8245c4762e6f412e1ad7a0c3b3f"]},"g.loader.js":{"raw":[13216,"7fde2723c903957809de6c01efb0fe13be00a0fe217a89fc56330faa7fa26e43"],"old":[13216,"7fde2723c903957809de6c01efb0fe13be00a0fe217a89fc56330faa7fa26e43"]},"later/calm.mp3":{"raw":[435766,"1fb17502298d86d75430683108bf8fae0b819a41801c61806aa7065d140e4469"],"old":[435766,"1fb17502298d86d75430683108bf8fae0b819a41801c61806aa7065d140e4469"]},"later/ride.mp3":{"raw":[2696297,"1f8bbf2823c5af3979559a7bf07364c7cf192999ac6c40ef783706cb79a6a9e6"],"old":[2696297,"1f8bbf2823c5af3979559a7bf07364c7cf192999ac6c40ef783706cb79a6a9e6"]},"later/chase.mp3":{"raw":[460844,"49eb7c46b5708a516e13ca226cdc1bb94bd66ac8e77b87aeec2bfaa89a480113"],"old":[460844,"49eb7c46b5708a516e13ca226cdc1bb94bd66ac8e77b87aeec2bfaa89a480113"]},"later/pics":{"raw":[4215172,"c4d73ac01b25d87a70498f3d7c78bb8ee89db0580f9880d6352cd2138bc094ed"],"old":[4215172,"c4d73ac01b25d87a70498f3d7c78bb8ee89db0580f9880d6352cd2138bc094ed"]}},"from":"f5df7dc7","earlier":[{"items":{"g.data.gz":{"old":[11257256,"dd8e3f4bf1691a704a9dbaf5acfa547397585b82d5c8d93e74bc515a38c39be8"],"patch":["update/a2b33cc9-6e357c79/g.data-80b1816edcc5.gz",187149,"80b1816edcc57b84e9f9817e2bcba9750b8a6dcd65ca13364161fcd93956c88c"]},"g.wasm.gz":{"old":[16169038,"820bd61c9b9eab185cabee276d460926bc6c259be425bed67a2b42011fd85977"],"patch":["update/a2b33cc9-6e357c79/g.wasm-014c69e52e6b.gz",665797,"014c69e52e6bbda284d669f3a4a2ba9b0522274cccb7d909a7edd0b5d005c79a"]},"g.framework.js":{"old":[425267,"c5ed24b3ecf5b7e7a9d461c142af3b81e6c9fbd26ba9b26e4f31225cbbfb01b3"],"patch":["update/a2b33cc9-6e357c79/g.framework.js-d6dc5b06f7d0.gz",947,"d6dc5b06f7d0968b6b08bdabae2168997e70b5ea4d9eb17a63ba814b14f835c5"]},"g.loader.js":{"old":[13216,"7fde2723c903957809de6c01efb0fe13be00a0fe217a89fc56330faa7fa26e43"]},"later/calm.mp3":{"old":[435766,"1fb17502298d86d75430683108bf8fae0b819a41801c61806aa7065d140e4469"]},"later/ride.mp3":{"old":[2696297,"1f8bbf2823c5af3979559a7bf07364c7cf192999ac6c40ef783706cb79a6a9e6"]},"later/chase.mp3":{"old":[460844,"49eb7c46b5708a516e13ca226cdc1bb94bd66ac8e77b87aeec2bfaa89a480113"]},"later/pics":{"old":[4215172,"c4d73ac01b25d87a70498f3d7c78bb8ee89db0580f9880d6352cd2138bc094ed"]}},"from":"a2b33cc9"},{"items":{"g.data.gz":{"old":[11255832,"0b8f58f52e34035fdfd651e910803d65bfb18ff3d4676c1282d73dd9a94067ff"],"patch":["update/b6ca5f08-6e357c79/g.data-4c85aa01ae4a.gz",184844,"4c85aa01ae4ae6c0a6bee86df72a5f98e22f8012f337b687fd6cb62bbd70f733"]},"g.wasm.gz":{"old":[16165871,"b2482170cf9cf92d8955c0236e1b23ef745d6b70c8f7cdf76f12341ae46db698"],"patch":["update/b6ca5f08-6e357c79/g.wasm-c93862039ad4.gz",689780,"c93862039ad409a254b16ab6de4bda69f0a6d8db2486a567c92cfd3ce4f41eef"]},"g.framework.js":{"old":[425262,"d962c89b4d52f02e00bd70cbedc3bc81f9d09bbd4e6fac86b01089e7479a0340"],"patch":["update/b6ca5f08-6e357c79/g.framework.js-b80e43e34120.gz",889,"b80e43e34120ae79af239b9a80c0bc71663fcf68938de537f4950969390d0078"]},"g.loader.js":{"old":[13216,"7fde2723c903957809de6c01efb0fe13be00a0fe217a89fc56330faa7fa26e43"]},"later/calm.mp3":{"old":[435766,"1fb17502298d86d75430683108bf8fae0b819a41801c61806aa7065d140e4469"]},"later/ride.mp3":{"old":[2696297,"1f8bbf2823c5af3979559a7bf07364c7cf192999ac6c40ef783706cb79a6a9e6"]},"later/chase.mp3":{"old":[460844,"49eb7c46b5708a516e13ca226cdc1bb94bd66ac8e77b87aeec2bfaa89a480113"]},"later/pics":{"old":[4215172,"c4d73ac01b25d87a70498f3d7c78bb8ee89db0580f9880d6352cd2138bc094ed"]}},"from":"b6ca5f08"}]}/**/;
-  const BASE = new URL('b-6e357c79/g.', location.href).href.slice(0, -2);
+  const UPDATE = /*UPDATE*/{"files":{"g.data.gz":[8989994,"49179a8804d8ced03b517140d4be407d54f49b344baf75d83af7978264aeee7e"],"g.data.br":[8408374,"83e16259580d6b65b76cbb7afc08a1e66610d4a91e50a7622c55e76367a29e5b"],"g.wasm.gz":[5401069,"8ff565f565e824267b3c73f11b336082556069d7406d1de5f48ba26eca7a365f"],"g.wasm.br":[3917545,"7f96b1a10f5f0acc629ba0fc7084572c20884d52055edb2c0d1da15f0bd833f0"],"g.framework.js":[425781,"9c22efac65f82c9638ce2ed869214b9d5872c98368d04dcef95024cf90108f72"],"g.loader.js":[13216,"7fde2723c903957809de6c01efb0fe13be00a0fe217a89fc56330faa7fa26e43"],"later/calm.mp3":[435766,"1fb17502298d86d75430683108bf8fae0b819a41801c61806aa7065d140e4469"],"later/ride.mp3":[2696297,"1f8bbf2823c5af3979559a7bf07364c7cf192999ac6c40ef783706cb79a6a9e6"],"later/chase.mp3":[460844,"49eb7c46b5708a516e13ca226cdc1bb94bd66ac8e77b87aeec2bfaa89a480113"],"later/pics":[4215172,"c4d73ac01b25d87a70498f3d7c78bb8ee89db0580f9880d6352cd2138bc094ed"]},"items":{"g.data.gz":{"raw":[11208336,"a6ad222278706c56a58bec4e8b7d59138bd6fdeb810dd57a97c105b7b23025a1"],"old":[11266508,"5c36f4284a795d1711c919a00f2b7e77178a542cd1850a56436a07126c0bbd5f"],"patch":["update/6e357c79-70686cce/g.data-25a74dddcc24.gz",1111161,"25a74dddcc245b1d11b906f0065cfe2a2e184f90904ad72987459f6402ce846f"]},"g.wasm.gz":{"raw":[16224275,"af8795a523cfdaad9e539c316b918371b016ff79d56bee1ed57a35ff205b6257"],"old":[16218400,"a368b3bf48112bf93d067b6c04bbee4e3a6b462334925c00ba15e6e26729a9e2"],"patch":["update/6e357c79-70686cce/g.wasm-72c5b2d28d26.gz",248521,"72c5b2d28d26c57cf1535b2c73c66d7f43b2c1e1334823680110a6279c973ef4"]},"g.framework.js":{"raw":[425781,"9c22efac65f82c9638ce2ed869214b9d5872c98368d04dcef95024cf90108f72"],"old":[425435,"1cdcb23dc37767fc9e18f9084c2c9035dc33f9b5bf63f33e1e88d6d26d3a2c94"],"patch":["update/6e357c79-70686cce/g.framework.js-c4793ac9b74a.gz",854,"c4793ac9b74abe05c18629451dd5cb0e8df129de46763c7a47500f0c97cd6095"]},"g.loader.js":{"raw":[13216,"7fde2723c903957809de6c01efb0fe13be00a0fe217a89fc56330faa7fa26e43"],"old":[13216,"7fde2723c903957809de6c01efb0fe13be00a0fe217a89fc56330faa7fa26e43"]},"later/calm.mp3":{"raw":[435766,"1fb17502298d86d75430683108bf8fae0b819a41801c61806aa7065d140e4469"],"old":[435766,"1fb17502298d86d75430683108bf8fae0b819a41801c61806aa7065d140e4469"]},"later/ride.mp3":{"raw":[2696297,"1f8bbf2823c5af3979559a7bf07364c7cf192999ac6c40ef783706cb79a6a9e6"],"old":[2696297,"1f8bbf2823c5af3979559a7bf07364c7cf192999ac6c40ef783706cb79a6a9e6"]},"later/chase.mp3":{"raw":[460844,"49eb7c46b5708a516e13ca226cdc1bb94bd66ac8e77b87aeec2bfaa89a480113"],"old":[460844,"49eb7c46b5708a516e13ca226cdc1bb94bd66ac8e77b87aeec2bfaa89a480113"]},"later/pics":{"raw":[4215172,"c4d73ac01b25d87a70498f3d7c78bb8ee89db0580f9880d6352cd2138bc094ed"],"old":[4215172,"c4d73ac01b25d87a70498f3d7c78bb8ee89db0580f9880d6352cd2138bc094ed"]}},"from":"6e357c79","earlier":[{"items":{"g.data.gz":{"old":[11266394,"a50096ff60369c702638992905ce9e03c74f6990570f06609daac1690914fd05"],"patch":["update/f5df7dc7-70686cce/g.data-ef22820eed5d.gz",1109537,"ef22820eed5d0b0e7dc2ea0f926da11800353340140722fefea948876623e354"]},"g.wasm.gz":{"old":[16217562,"ff198c3551e68b764e18cd82d76bdbc3bb37a696b473c0dd76354b68d69a0dd0"],"patch":["update/f5df7dc7-70686cce/g.wasm-f8434e3fb519.gz",248518,"f8434e3fb51994a8726eef3e7a3b79b5ac7ea889964eb40ddfedb959c72f0741"]},"g.framework.js":{"old":[425435,"a165a2a29ad7f9a09bd0db116a89769878722cfd3f0b773a7020e2e7bb6c393d"],"patch":["update/f5df7dc7-70686cce/g.framework.js-f136170672f4.gz",853,"f136170672f49657caad4d639516aeed627e94585e124ca168e900e54309a732"]},"g.loader.js":{"old":[13216,"7fde2723c903957809de6c01efb0fe13be00a0fe217a89fc56330faa7fa26e43"]},"later/calm.mp3":{"old":[435766,"1fb17502298d86d75430683108bf8fae0b819a41801c61806aa7065d140e4469"]},"later/ride.mp3":{"old":[2696297,"1f8bbf2823c5af3979559a7bf07364c7cf192999ac6c40ef783706cb79a6a9e6"]},"later/chase.mp3":{"old":[460844,"49eb7c46b5708a516e13ca226cdc1bb94bd66ac8e77b87aeec2bfaa89a480113"]},"later/pics":{"old":[4215172,"c4d73ac01b25d87a70498f3d7c78bb8ee89db0580f9880d6352cd2138bc094ed"]}},"from":"f5df7dc7"},{"items":{"g.data.gz":{"old":[11257256,"dd8e3f4bf1691a704a9dbaf5acfa547397585b82d5c8d93e74bc515a38c39be8"],"patch":["update/a2b33cc9-70686cce/g.data-23c1f699eded.gz",1228410,"23c1f699eded690ce2103294644bd869c98021ad5dd174f094b90883d60e9fa7"]},"g.wasm.gz":{"old":[16169038,"820bd61c9b9eab185cabee276d460926bc6c259be425bed67a2b42011fd85977"],"patch":["update/a2b33cc9-70686cce/g.wasm-83aa4ad90c05.gz",406442,"83aa4ad90c051719698c27d7695bdd4b9910a351f3f6505423e3b1b46c0af799"]},"g.framework.js":{"old":[425267,"c5ed24b3ecf5b7e7a9d461c142af3b81e6c9fbd26ba9b26e4f31225cbbfb01b3"],"patch":["update/a2b33cc9-70686cce/g.framework.js-96ec4427255c.gz",843,"96ec4427255c29bb59444167cc76376695c439457ef6ef32d011568780b4d50a"]},"g.loader.js":{"old":[13216,"7fde2723c903957809de6c01efb0fe13be00a0fe217a89fc56330faa7fa26e43"]},"later/calm.mp3":{"old":[435766,"1fb17502298d86d75430683108bf8fae0b819a41801c61806aa7065d140e4469"]},"later/ride.mp3":{"old":[2696297,"1f8bbf2823c5af3979559a7bf07364c7cf192999ac6c40ef783706cb79a6a9e6"]},"later/chase.mp3":{"old":[460844,"49eb7c46b5708a516e13ca226cdc1bb94bd66ac8e77b87aeec2bfaa89a480113"]},"later/pics":{"old":[4215172,"c4d73ac01b25d87a70498f3d7c78bb8ee89db0580f9880d6352cd2138bc094ed"]}},"from":"a2b33cc9"}]}/**/;
+  const BASE = new URL('b-70686cce/g.', location.href).href.slice(0, -2);
   const VER = (/\/(b-[0-9a-f]{8})\/$/.exec(BASE) || [])[1];
   // 优先最近一版。跳过更新的玩家也能直接从自己的缓存升到本版，不串联下载。
   const sources = VER && UPDATE?.from ? [UPDATE, ...(UPDATE.earlier || [])].map(({from, items}) => ({
@@ -293,32 +293,69 @@ html,body{margin:0;height:100%;overflow:hidden;background:#3f97c6;touch-action:n
   const stream = (b, codec) => codec ? b.stream().pipeThrough(new DecompressionStream(codec)) : b.stream();
   const codec = n => n.endsWith('.gz') ? 'gzip' : n.endsWith('.br') ? 'brotli' : '';
   const unpack = async (b, format) => format ? new Response(stream(b, format)).blob() : b;
-  // 压缩包先解开再叠加差值。每一段只做一次顺序加法，不执行更新文件内的任何代码。
-  async function apply(old, patch, size, type) {
-    const a = new Uint8Array(await old.arrayBuffer());
-    const bytes = new Uint8Array(await new Response(stream(patch, 'gzip')).arrayBuffer());
-    const start = bytes.byteLength - size;
-    if (start <= 0) throw Error('patch size');
-    const out = bytes.subarray(start);
-    let pos = 0, shift = 0, dst = 0;
-    const read = () => {
-      let n = 0;
-      for (let bits = 0; bits < 32 && pos < start; bits += 7) {
-        const v = bytes[pos++]; n += (v & 127) * 2 ** bits;
-        if (v < 128) return n;
-      }
-      throw Error('patch header');
-    };
-    while (dst < size) {
-      const count = read(), n = read();
-      shift += n % 2 ? -(n + 1) / 2 : n / 2;
-      const end = dst + count;
-      if (count <= 0 || end > size || dst + shift < 0) throw Error('patch range');
-      for (; dst < end && dst + shift < a.length; dst++) out[dst] += a[dst + shift];
-      dst = end;
+  // 只在合成升级包时读取差值。校验通过才交给引擎，首次下载与重开均跳过。
+  function deltaGroup(old, i) {
+  return (old[i + 1] | 0) | ((old[i] & 128) << 1) | ((old[i - 1] & 128) << 2);
+}
+function restoreDelta(old, bytes, size) {
+  if (!Number.isSafeInteger(size) || size <= 0 || size > 0x7fffffff) throw Error('patch size');
+  let pos = 0, dst = 0, shift = 0, end = bytes.length;
+  function read() {
+    let n = 0;
+    for (let bits = 0; bits < 32 && pos < end; bits += 7) {
+      const v = bytes[pos++];
+      n += (v & 127) * 2 ** bits;
+      if (v < 128) return n;
     }
-    if (pos !== start) throw Error('patch tail');
-    return new Blob([out], { type });
+    throw Error('patch header');
+  }
+  // 旧格式首字段是非零段长，零字节保留给分组格式。两种格式共用相同的段偏移表。
+  const grouped = bytes[0] === 0;
+  let slot, value, slotEnd, valueEnd, base;
+  if (grouped) {
+    pos++;
+    slot = new Uint32Array(1024); value = new Uint32Array(1024);
+    slotEnd = new Uint32Array(1024); valueEnd = new Uint32Array(1024);
+    let total = 0, count = 0;
+    for (let k = 0; k < 1024; k++) {
+      slot[k] = total; value[k] = count;
+      const n = read(), m = read();
+      if (m > n || total + n > size) throw Error('patch group');
+      slotEnd[k] = total += n; valueEnd[k] = count += m;
+    }
+    if (total !== size) throw Error('patch length');
+    base = bytes.length - count;
+    end = base - Math.ceil(size / 8);
+  } else end -= size;
+  if (end <= pos) throw Error('patch size');
+  const out = grouped ? new Uint8Array(size) : bytes.subarray(end);
+  while (dst < size) {
+    const len = read(), n = read(), next = dst + len;
+    shift += n % 2 ? -(n + 1) / 2 : n / 2;
+    if (!len || next > size || dst + shift < 0 || !Number.isSafeInteger(shift)) throw Error('patch range');
+    if (grouped) {
+      for (; dst < next; dst++) {
+        const j = dst + shift, k = deltaGroup(old, j), bit = slot[k]++;
+        if (bit >= slotEnd[k]) throw Error('patch index');
+        let v = old[j] | 0;
+        if (bytes[end + (bit >>> 3)] & (1 << (bit & 7))) v += bytes[base + value[k]++];
+        out[dst] = v;
+      }
+    } else {
+      for (; dst < next && dst + shift < old.length; dst++) out[dst] += old[dst + shift];
+      dst = next;
+    }
+  }
+  if (pos !== end) throw Error('patch tail');
+  if (grouped) for (let k = 0; k < 1024; k++) {
+    if (slot[k] !== slotEnd[k] || value[k] !== valueEnd[k]) throw Error('patch count');
+  }
+  return out;
+}
+  async function apply(old, patch, size, type) {
+    const bytes = new Uint8Array(await new Response(stream(patch, 'gzip')).arrayBuffer());
+    const a = new Uint8Array(await old.arrayBuffer());
+    return new Blob([restoreDelta(a, bytes, size)], { type });
   }
   const candidates = k => k.endsWith('.gz') ? (BR ? [NAME[k], k] : [k]) : [k];
   async function loadPrevious(k, spec, source) {
@@ -413,7 +450,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#3f97c6;touch-action:n
   const js = async k => URL.createObjectURL((await JOB[k])[0]);
   (async () => { await Promise.all(Object.values(JOB)); const s = document.createElement('script'); s.src = await js('g.loader.js'); const fw = await js('g.framework.js'); s.onerror = () => fail('加载器没下到');
   s.onload = () => createTuanjieInstance($('c'), {
-    dataUrl: 'b-6e357c79/g.data.gz', frameworkUrl: fw, codeUrl: 'b-6e357c79/g.wasm.gz', streamingAssetsUrl: 'b-6e357c79/later', companyName: 'Snowline', productName: 'Snowline', productVersion: '3.0.0',
+    dataUrl: 'b-70686cce/g.data.gz', frameworkUrl: fw, codeUrl: 'b-70686cce/g.wasm.gz', streamingAssetsUrl: 'b-70686cce/later', companyName: 'Snowline', productName: 'Snowline', productVersion: '3.0.0',
     devicePixelRatio: Math.min(2, window.devicePixelRatio || 1), showBanner: (m, t) => { if (t === 'error') fail(m); else console.warn(m); }
   }).then(g => { window.game = g; goal = 1; $('load').style.opacity = 0; $('load').style.pointerEvents = 'none'; setTimeout(() => { $('load').style.display = 'none'; alive = false; clearInterval(talk); $('load').innerHTML = '<div id="msg"></div>'; for (const k in JOB) delete JOB[k]; }, 700); setTimeout(clean, 3000); }).catch(fail);
   document.body.appendChild(s); })().catch(fail);
